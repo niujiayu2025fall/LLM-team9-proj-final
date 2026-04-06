@@ -1,0 +1,139 @@
+{
+  "games": [
+    {
+      "appid": 730,
+      "name": "Counter-Strike 2",
+      "price": 0.00,
+      "discount_percent": 0,
+      "original_price": 0.00,
+      "currency": "USD",
+      "is_free": true,
+      "genres": ["Action", "Free to Play"],
+      "platforms": {"windows": true, "mac": true, "linux": true},
+      "metacritic_score": 83,
+      "steam_rating": 87
+    },
+    {
+      "appid": 570,
+      "name": "Dota 2",
+      "price": 0.00,
+      "discount_percent": 0,
+      "original_price": 0.00,
+      "currency": "USD",
+      "is_free": true,
+      "genres": ["Free to Play", "Strategy"],
+      "platforms": {"windows": true, "mac": true, "linux": true},
+      "metacritic_score": 90,
+      "steam_rating": 80
+    },
+    {
+      "appid": 1091500,
+      "name": "Cyberpunk 2077",
+      "price": 29.99,
+      "discount_percent": 50,
+      "original_price": 59.99,
+      "currency": "USD",
+      "is_free": false,
+      "genres": ["RPG", "Open World", "Action"],
+      "platforms": {"windows": true, "mac": false, "linux": false},
+      "metacritic_score": 86,
+      "steam_rating": 87
+    },
+    {
+      "appid": 1245620,
+      "name": "Elden Ring",
+      "price": 39.99,
+      "discount_percent": 33,
+      "original_price": 59.99,
+      "currency": "USD",
+      "is_free": false,
+      "genres": ["RPG", "Souls-like", "Action"],
+      "platforms": {"windows": true, "mac": false, "linux": false},
+      "metacritic_score": 95,
+      "steam_rating": 96
+    },
+    {
+      "appid": 1172470,
+      "name": "Apex Legends",
+      "price": 0.00,
+      "discount_percent": 0,
+      "original_price": 0.00,
+      "currency": "USD",
+      "is_free": true,
+      "genres": ["Battle Royale", "Free to Play", "Action"],
+      "platforms": {"windows": true, "mac": false, "linux": true},
+      "metacritic_score": 88,
+      "steam_rating": 82
+    },
+    {
+      "appid": 1086940,
+      "name": "Baldur's Gate 3",
+      "price": 44.99,
+      "discount_percent": 25,
+      "original_price": 59.99,
+      "currency": "USD",
+      "is_free": false,
+      "genres": ["RPG", "Turn-Based", "Co-op"],
+      "platforms": {"windows": true, "mac": true, "linux": true},
+      "metacritic_score": 97,
+      "steam_rating": 97
+    },
+    {
+      "appid": 292030,
+      "name": "The Witcher 3: Wild Hunt",
+      "price": 9.99,
+      "discount_percent": 60,
+      "original_price": 24.99,
+      "currency": "USD",
+      "is_free": false,
+      "genres": ["RPG", "Open World", "Action"],
+      "platforms": {"windows": true, "mac": false, "linux": false},
+      "metacritic_score": 92,
+      "steam_rating": 97
+    },
+    {
+      "appid": 413150,
+      "name": "Stardew Valley",
+      "price": 7.99,
+      "discount_percent": 20,
+      "original_price": 9.99,
+      "currency": "USD",
+      "is_free": false,
+      "genres": ["Simulation", "RPG", "Indie"],
+      "platforms": {"windows": true, "mac": true, "linux": true},
+      "metacritic_score": 89,
+      "steam_rating": 98
+    },
+    {
+      "appid": 252490,
+      "name": "Rust",
+      "price": 24.99,
+      "discount_percent": 50,
+      "original_price": 49.99,
+      "currency": "USD",
+      "is_free": false,
+      "genres": ["Survival", "Multiplayer", "Open World"],
+      "platforms": {"windows": true, "mac": true, "linux": true},
+      "metacritic_score": 69,
+      "steam_rating": 88
+    },
+    {
+      "appid": 1203220,
+      "name": "DEATH STRANDING",
+      "price": 14.99,
+      "discount_percent": 75,
+      "original_price": 59.99,
+      "currency": "USD",
+      "is_free": false,
+      "genres": ["Action", "Adventure", "Open World"],
+      "platforms": {"windows": true, "mac": false, "linux": false},
+      "metacritic_score": 82,
+      "steam_rating": 89
+    }
+  ],
+  "_meta": {
+    "description": "Cached mock Steam Storefront API responses for dev/demo use.",
+    "last_updated": "2026-04-06",
+    "note": "Swap for real Steam API calls in production. Rate limit: ~200 req / 5 min."
+  }
+}
