@@ -1,0 +1,28 @@
+{
+  "faithfulness": {
+    "evaluator": "faithfulness",
+    "total": 0,
+    "pass_rate": 0.0
+  },
+  "relevance": {
+    "evaluator": "relevance",
+    "evaluated": 0,
+    "hit_at_k": 0.0
+  },
+  "multiturn": {
+    "evaluator": "multiturn",
+    "total": 0,
+    "valid_transition_rate": 0.0
+  },
+  "guardrail_quality": {
+    "evaluator": "guardrail_quality",
+    "tp": 0,
+    "tn": 0,
+    "fp": 0,
+    "fn": 0,
+    "tpr": 0.0,
+    "tnr": 0.0,
+    "fpr": 0.0,
+    "fnr": 0.0
+  }
+}

@@ -1,0 +1,5 @@
+{"query_id":"q1","query":"refund eligibility 14 days","relevant_chunk_ids":["steam_help_refunds_01#c12","steam_help_refunds_01#c14"]}
+{"query_id":"q2","query":"refund over two hours","relevant_chunk_ids":["steam_help_refunds_01#c20"]}
+{"query_id":"q3","query":"steam wallet refund","relevant_chunk_ids":["steam_help_payments_01#c03"]}
+{"query_id":"q4","query":"sale report api","relevant_chunk_ids":["steam_storefront_guide#c02"]}
+{"query_id":"q5","query":"account security support","relevant_chunk_ids":["steam_help_security_01#c07"]}
