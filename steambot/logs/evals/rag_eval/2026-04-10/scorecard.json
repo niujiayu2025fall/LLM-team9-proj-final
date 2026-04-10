@@ -1,0 +1,9 @@
+{
+  "total": 23,
+  "hit_at_k_rate": 1.0,
+  "faithfulness_rate": 1.0,
+  "content_pass_rate": 0.913,
+  "backend": "mock_kb",
+  "llm_used": false,
+  "timestamp": "2026-04-10T17:07:38.174507+00:00"
+}

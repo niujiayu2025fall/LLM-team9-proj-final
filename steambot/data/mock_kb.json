@@ -1,0 +1,258 @@
+{
+  "_meta": {
+    "description": "Mock Steam Help Center knowledge base for M2 RAG development. Mirrors the chunk_id naming convention M1 will use. Replace with real ChromaDB when M1 delivers.",
+    "last_updated": "2026-04-10",
+    "chunk_id_format": "<doc_id>#c<index>",
+    "sources": ["steam_help_refunds", "steam_help_payments", "steam_help_security", "steam_help_technical", "steam_storefront_guide"]
+  },
+  "chunks": [
+    {
+      "chunk_id": "steam_help_refunds_01#c01",
+      "doc_id": "steam_help_refunds_01",
+      "source": "steam_help_center",
+      "title": "Steam Refund Policy — Overview",
+      "text": "Steam offers refunds for most purchases within 14 days of purchase, provided the game has been played for less than 2 hours. Refund eligibility is determined at the time the request is submitted, not the time the refund is processed.",
+      "keywords": ["refund", "14 days", "2 hours", "eligibility", "purchase", "policy", "overview"]
+    },
+    {
+      "chunk_id": "steam_help_refunds_01#c02",
+      "doc_id": "steam_help_refunds_01",
+      "source": "steam_help_center",
+      "title": "Steam Refund Policy — How to Request",
+      "text": "To request a refund, visit help.steampowered.com and select the purchase you want to refund. Steam processes refund requests within 7 days. Refunds are issued to your original payment method or Steam Wallet.",
+      "keywords": ["refund", "request", "how to", "help.steampowered.com", "7 days", "process", "payment", "wallet"]
+    },
+    {
+      "chunk_id": "steam_help_refunds_01#c03",
+      "doc_id": "steam_help_refunds_01",
+      "source": "steam_help_center",
+      "title": "Steam Refund Policy — DLC",
+      "text": "DLC (Downloadable Content) may be refunded within 14 days of purchase if it has not been consumed, modified, or transferred. If the base game has been refunded, associated DLC may also be refunded.",
+      "keywords": ["dlc", "downloadable content", "refund", "14 days", "consumed", "base game"]
+    },
+    {
+      "chunk_id": "steam_help_refunds_01#c04",
+      "doc_id": "steam_help_refunds_01",
+      "source": "steam_help_center",
+      "title": "Steam Refund Policy — In-Game Purchases",
+      "text": "In-game purchases made within supported titles can be refunded within 48 hours of purchase, provided the item has not been used, modified, or transferred. Some games may have different refund windows defined by the developer.",
+      "keywords": ["in-game", "purchases", "refund", "48 hours", "items", "microtransactions", "used", "modified"]
+    },
+    {
+      "chunk_id": "steam_help_refunds_01#c05",
+      "doc_id": "steam_help_refunds_01",
+      "source": "steam_help_center",
+      "title": "Steam Refund Policy — Eligibility Exceptions",
+      "text": "Games that have been listed as non-refundable at the time of purchase are not eligible for a refund. Video content (movies, trailers) is non-refundable once accessed. Season passes and bundle purchases may have additional restrictions.",
+      "keywords": ["non-refundable", "exceptions", "video", "season pass", "bundle", "restriction", "eligibility"]
+    },
+    {
+      "chunk_id": "steam_help_refunds_01#c06",
+      "doc_id": "steam_help_refunds_01",
+      "source": "steam_help_center",
+      "title": "Steam Refund Policy — Playtime Boundary",
+      "text": "The 2-hour playtime limit applies to the total recorded playtime at the time of the refund request. Playtime accumulated before the refund window opens still counts toward the 2-hour limit. If playtime exceeds 2 hours, the refund request will generally be denied.",
+      "keywords": ["2 hours", "playtime", "limit", "boundary", "recorded", "denied", "hours played", "refund window"]
+    },
+    {
+      "chunk_id": "steam_help_refunds_01#c07",
+      "doc_id": "steam_help_refunds_01",
+      "source": "steam_help_center",
+      "title": "Steam Refund Policy — 14-Day Boundary",
+      "text": "The 14-day period is measured from the date of purchase, not the date the game was first launched. If you purchased a game 14 or more days ago, it is outside the standard refund window and will typically be denied unless there are exceptional circumstances.",
+      "keywords": ["14 days", "14-day", "purchase date", "window", "denied", "exceptional", "outside", "boundary", "days ago"]
+    },
+    {
+      "chunk_id": "steam_help_refunds_01#c08",
+      "doc_id": "steam_help_refunds_01",
+      "source": "steam_help_center",
+      "title": "Steam Refund Policy — Steam Wallet",
+      "text": "Purchases made with Steam Wallet funds are refunded back to the Steam Wallet, not to the original payment method. Steam Wallet refunds are available immediately after the refund is processed.",
+      "keywords": ["steam wallet", "refund", "funds", "wallet balance", "payment method", "processed", "immediately"]
+    },
+    {
+      "chunk_id": "steam_help_refunds_01#c09",
+      "doc_id": "steam_help_refunds_01",
+      "source": "steam_help_center",
+      "title": "Steam Refund Policy — Gifted Games",
+      "text": "Games purchased as gifts can be refunded by the original purchaser within the standard refund window, provided the recipient has not yet redeemed the gift. Once a gift has been redeemed, it cannot be returned to the original purchaser for a refund.",
+      "keywords": ["gift", "gifted", "refund", "purchaser", "redeemed", "recipient", "return"]
+    },
+    {
+      "chunk_id": "steam_help_refunds_01#c10",
+      "doc_id": "steam_help_refunds_01",
+      "source": "steam_help_center",
+      "title": "Steam Refund Policy — Abuse Policy",
+      "text": "Steam monitors refund activity. Accounts that repeatedly request refunds for games after significant playtime, or that appear to be abusing the refund system, may have refund eligibility revoked or restricted.",
+      "keywords": ["abuse", "refund abuse", "monitor", "repeatedly", "revoked", "restricted", "significant playtime", "system"]
+    },
+    {
+      "chunk_id": "steam_help_refunds_01#c11",
+      "doc_id": "steam_help_refunds_01",
+      "source": "steam_help_center",
+      "title": "Steam Refund Policy — Preorders",
+      "text": "You can cancel a preorder and request a refund at any time before the release date. After the game releases, standard refund rules apply: within 14 days of release and under 2 hours of playtime.",
+      "keywords": ["preorder", "pre-order", "cancel", "refund", "release date", "before release", "14 days", "2 hours"]
+    },
+    {
+      "chunk_id": "steam_help_refunds_01#c12",
+      "doc_id": "steam_help_refunds_01",
+      "source": "steam_help_center",
+      "title": "Steam Refund Policy — Eligibility Summary",
+      "text": "You can request a refund for nearly any purchase on Steam within 14 days of purchase and with less than 2 hours of playtime. Requests outside these boundaries are evaluated on a case-by-case basis.",
+      "keywords": ["refund", "eligibility", "14 days", "2 hours", "request", "case by case", "summary", "nearly any"]
+    },
+    {
+      "chunk_id": "steam_help_refunds_01#c13",
+      "doc_id": "steam_help_refunds_01",
+      "source": "steam_help_center",
+      "title": "Steam Refund Policy — Declined Refunds",
+      "text": "If your refund request is declined, you will receive an email with the reason. You may submit an appeal through Steam Support if you believe the decision was made in error. Repeated appeals for the same purchase may be ignored.",
+      "keywords": ["declined", "denied", "appeal", "steam support", "email", "reason", "error", "rejected"]
+    },
+    {
+      "chunk_id": "steam_help_refunds_01#c14",
+      "doc_id": "steam_help_refunds_01",
+      "source": "steam_help_center",
+      "title": "Steam Refund Policy — Technical Issues",
+      "text": "If a game has a technical issue that prevents you from playing it, you may be eligible for a refund regardless of playtime, provided you can demonstrate the issue is with the game and not your system. Contact Steam Support with details.",
+      "keywords": ["technical", "issue", "problem", "bug", "unplayable", "refund", "playtime", "exception", "contact support"]
+    },
+    {
+      "chunk_id": "steam_help_refunds_01#c20",
+      "doc_id": "steam_help_refunds_01",
+      "source": "steam_help_center",
+      "title": "Steam Refund Policy — Over Two Hours",
+      "text": "If you have played a game for more than 2 hours, you are generally not eligible for a refund under the standard policy. Exceptions may be made for games with severe undisclosed technical problems or cases of significant misrepresentation. Steam evaluates these on a case-by-case basis.",
+      "keywords": ["over 2 hours", "more than 2 hours", "2 hour", "ineligible", "not eligible", "exception", "technical", "misrepresentation", "case by case"]
+    },
+    {
+      "chunk_id": "steam_help_payments_01#c01",
+      "doc_id": "steam_help_payments_01",
+      "source": "steam_help_center",
+      "title": "Steam Payments — Accepted Payment Methods",
+      "text": "Steam accepts credit cards (Visa, Mastercard, American Express, Discover), PayPal, Steam Wallet, and various local payment methods depending on your region. Payment methods available may vary by country.",
+      "keywords": ["payment", "credit card", "paypal", "steam wallet", "visa", "mastercard", "region", "accepted"]
+    },
+    {
+      "chunk_id": "steam_help_payments_01#c02",
+      "doc_id": "steam_help_payments_01",
+      "source": "steam_help_center",
+      "title": "Steam Payments — Failed Transactions",
+      "text": "If your payment fails, check that your billing information matches your payment method on file. Common causes include incorrect billing address, expired card, or insufficient funds. Steam does not charge your card if a transaction fails.",
+      "keywords": ["payment failed", "transaction", "billing", "expired card", "insufficient funds", "declined", "charge"]
+    },
+    {
+      "chunk_id": "steam_help_payments_01#c03",
+      "doc_id": "steam_help_payments_01",
+      "source": "steam_help_center",
+      "title": "Steam Payments — Steam Wallet Refunds",
+      "text": "When a purchase is refunded, the funds are returned to your Steam Wallet if the original payment was made using Steam Wallet balance. Steam Wallet cannot be converted back to real currency.",
+      "keywords": ["steam wallet", "refund", "funds", "balance", "currency", "converted", "real money"]
+    },
+    {
+      "chunk_id": "steam_help_payments_01#c04",
+      "doc_id": "steam_help_payments_01",
+      "source": "steam_help_center",
+      "title": "Steam Payments — Adding Funds",
+      "text": "You can add funds to your Steam Wallet by purchasing Steam Wallet Codes at retail locations or online, or by adding a payment method to your account and selecting 'Add Funds'. Minimum top-up amounts vary by region.",
+      "keywords": ["add funds", "steam wallet", "top up", "wallet code", "retail", "payment method", "minimum"]
+    },
+    {
+      "chunk_id": "steam_help_payments_01#c05",
+      "doc_id": "steam_help_payments_01",
+      "source": "steam_help_center",
+      "title": "Steam Payments — Chargeback Policy",
+      "text": "If you initiate a chargeback through your bank or payment provider, your Steam account may be locked until the chargeback is resolved. Fraudulent chargebacks may result in a permanent account ban. Contact Steam Support before initiating a chargeback.",
+      "keywords": ["chargeback", "bank", "account locked", "ban", "fraudulent", "payment provider", "dispute"]
+    },
+    {
+      "chunk_id": "steam_help_security_01#c01",
+      "doc_id": "steam_help_security_01",
+      "source": "steam_help_center",
+      "title": "Steam Account Security — Steam Guard",
+      "text": "Steam Guard adds an extra layer of security to your account by requiring a verification code when logging in from a new device. Codes are sent to your email or generated by the Steam Mobile Authenticator app.",
+      "keywords": ["steam guard", "security", "two factor", "verification code", "email", "authenticator", "login", "new device"]
+    },
+    {
+      "chunk_id": "steam_help_security_01#c02",
+      "doc_id": "steam_help_security_01",
+      "source": "steam_help_center",
+      "title": "Steam Account Security — Compromised Account",
+      "text": "If you believe your account has been compromised, immediately change your password and revoke access from all devices in your account settings. Contact Steam Support with proof of ownership to recover your account.",
+      "keywords": ["compromised", "hacked", "account", "password", "revoke", "recover", "proof of ownership", "stolen"]
+    },
+    {
+      "chunk_id": "steam_help_security_01#c03",
+      "doc_id": "steam_help_security_01",
+      "source": "steam_help_center",
+      "title": "Steam Account Security — Phishing",
+      "text": "Steam will never ask for your password via email or chat. Be cautious of links in messages claiming to offer free games or Steam Wallet funds. Always verify you are on store.steampowered.com before entering credentials.",
+      "keywords": ["phishing", "password", "email", "scam", "free games", "wallet funds", "verify", "credentials", "fake"]
+    },
+    {
+      "chunk_id": "steam_help_security_01#c07",
+      "doc_id": "steam_help_security_01",
+      "source": "steam_help_center",
+      "title": "Steam Account Security — Support Recovery",
+      "text": "To recover your Steam account, visit help.steampowered.com and select 'I can't sign in'. You will need to verify account ownership through your registered email, phone number, or by answering security questions set during account creation.",
+      "keywords": ["account recovery", "sign in", "password reset", "security", "email", "phone", "ownership", "recover", "support"]
+    },
+    {
+      "chunk_id": "steam_help_technical_01#c01",
+      "doc_id": "steam_help_technical_01",
+      "source": "steam_help_center",
+      "title": "Steam Technical Support — Game Won't Launch",
+      "text": "If a game won't launch, try: verifying the integrity of game files (right-click the game → Properties → Local Files → Verify), updating your graphics drivers, and restarting Steam. Disable antivirus software temporarily if the issue persists.",
+      "keywords": ["launch", "won't start", "crash", "verify files", "integrity", "graphics driver", "antivirus", "technical", "not working"]
+    },
+    {
+      "chunk_id": "steam_help_technical_01#c02",
+      "doc_id": "steam_help_technical_01",
+      "source": "steam_help_center",
+      "title": "Steam Technical Support — Download Issues",
+      "text": "If your game is downloading slowly or getting stuck, try: changing the download region in Steam Settings → Downloads, clearing the download cache, or pausing and resuming the download. Ensure your firewall is not blocking Steam.",
+      "keywords": ["download", "slow", "stuck", "download region", "cache", "firewall", "pause", "resume", "speed"]
+    },
+    {
+      "chunk_id": "steam_help_technical_01#c03",
+      "doc_id": "steam_help_technical_01",
+      "source": "steam_help_center",
+      "title": "Steam Technical Support — Missing Game Files",
+      "text": "If game files are missing or corrupted, right-click the game in your library, select Properties, go to Local Files, and click 'Verify integrity of game files'. Steam will re-download any missing or corrupted files.",
+      "keywords": ["missing files", "corrupted", "verify", "integrity", "local files", "re-download", "repair", "game files"]
+    },
+    {
+      "chunk_id": "steam_help_technical_01#c04",
+      "doc_id": "steam_help_technical_01",
+      "source": "steam_help_center",
+      "title": "Steam Technical Support — Connection Issues",
+      "text": "If you're having trouble connecting to Steam servers, check the Steam Status page at store.steampowered.com/stats. Try switching between online and offline mode. Ensure your firewall and router are not blocking Steam's required ports.",
+      "keywords": ["connection", "offline", "server", "steam status", "firewall", "router", "ports", "network", "cannot connect"]
+    },
+    {
+      "chunk_id": "steam_storefront_guide#c01",
+      "doc_id": "steam_storefront_guide",
+      "source": "steam_help_center",
+      "title": "Steam Storefront — Browsing Sales",
+      "text": "Steam runs regular sales including the annual Summer Sale, Winter Sale, Spring Sale, and Autumn Sale. During sales, thousands of games are discounted. You can filter by discount percentage, genre, and price on the Steam store.",
+      "keywords": ["sale", "summer sale", "winter sale", "discount", "browse", "filter", "genre", "price", "annual", "seasonal"]
+    },
+    {
+      "chunk_id": "steam_storefront_guide#c02",
+      "doc_id": "steam_storefront_guide",
+      "source": "steam_help_center",
+      "title": "Steam Storefront — Checking Game Prices",
+      "text": "To check current prices and discounts on Steam, visit the game's store page or use the Steam Storefront API. Game prices vary by region. The API endpoint for game details is: https://store.steampowered.com/api/appdetails?appids=<appid>",
+      "keywords": ["price", "discount", "sale", "storefront", "api", "appid", "region", "check price", "current price", "store page"]
+    },
+    {
+      "chunk_id": "steam_storefront_guide#c03",
+      "doc_id": "steam_storefront_guide",
+      "source": "steam_help_center",
+      "title": "Steam Storefront — Wishlist and Notifications",
+      "text": "Adding games to your Steam Wishlist allows you to receive email notifications when they go on sale. You can manage your wishlist at store.steampowered.com/wishlist. Wishlist notifications are sent when a game's price drops.",
+      "keywords": ["wishlist", "notification", "email", "sale", "discount", "price drop", "manage", "store"]
+    }
+  ]
+}

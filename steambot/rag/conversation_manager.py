@@ -4,14 +4,19 @@ ConversationManager: main entry point for the M2 RAG pipeline.
 M5 (Streamlit) calls:
     manager.handle_turn(session_id, user_message) -> dict
 
-Turn flow:
-    1. M4 pre-filter
-    2. M4 injection detection
-    3. Intent classification
-    4. Route:
-       - ACTION intents  → M3 dispatch() + M4 post-validator
-       - Policy/RAG      → ChromaDB retrieval + LLM + M4 post-validator
-       - out_of_scope    → deflection message
+Turn flow (per notices_for_other_modules.md + module_4_planning.md):
+    1.  M4 pre-filter
+    2a. M4 injection detection on user message
+    2b. [RAG path only] retrieve chunks, then re-run detect_injection
+        with retrieved_snippets — untrusted KB content must be scanned
+        before it enters the prompt (M4 planning §2.3 trusted/untrusted policy)
+    3.  Flag carry-forward counters (flag_count_total, consecutive_flagged_turns)
+        If consecutive_flagged_turns >= 2 → force strict/flagged mode
+    4.  Intent classification
+    5.  Route:
+        - ACTION intents  → M3 dispatch() + M4 post-validator
+        - Policy/RAG      → generate from pre-fetched chunks + M4 post-validator
+        - out_of_scope    → deflection message
 """
 from __future__ import annotations
 
@@ -30,7 +35,7 @@ sys.path.insert(0, str(_PROJECT_ROOT / "steambot"))
 from state.session_manager import SessionManager
 from actions.base import dispatch, ActionResponse
 from rag.intent_classifier import classify
-from rag.chain import answer as rag_answer
+from rag.chain import answer as rag_answer, retrieve
 from rag import logger as rag_logger
 
 from guardrails.prefilter import prefilter
@@ -39,7 +44,7 @@ from guardrails.types import GuardrailDecision, ValidationContext
 from guardrails.validator import validate
 
 
-# Intents handled by M3 action handlers
+# Intents routed to M3 action handlers
 _ACTION_INTENTS = {"refund_request", "sale_report", "game_recommendation"}
 
 _OOS_MESSAGE = (
@@ -47,11 +52,15 @@ _OOS_MESSAGE = (
     "sale/discount queries, and game recommendations. "
     "Could you clarify what you need?"
 )
+_INJECTION_BLOCK_MESSAGE = "I can only help with supported Steam support tasks."
+
+# Consecutive-flag threshold before forcing strict mode (module_4_planning §2.2)
+_CONSECUTIVE_FLAG_THRESHOLD = 2
 
 
 class ConversationManager:
     """
-    Per-application singleton.  One SessionManager is shared across all turns.
+    Per-application singleton. One SessionManager is shared across all turns.
 
     Args:
         llm_client: Instance of LLMClient (or any object with .chat(str) -> str).
@@ -77,7 +86,7 @@ class ConversationManager:
             next_prompt      (str|None)
             data             (dict)  — structured payload for M5 UI
 
-        Never raises; errors are caught and returned as deflection messages.
+        Never raises; all errors surface as a deflection-style message.
         """
         session = self.sm.get_or_create(session_id)
         trace_id = str(uuid.uuid4())
@@ -112,7 +121,8 @@ class ConversationManager:
             self.sm.append_message(session.session_id, "assistant", msg)
             return _reply(msg, "deflection", data={"deflection": pre.user_facing_message.__dict__})
 
-        # ── 2. Injection detection (M4) ─────────────────────────────────
+        # ── 2a. Injection detection on user message (M4) ────────────────
+        # Scan user text only; retrieved snippets are scanned after retrieval.
         inj = detect_injection(user_message)
         guardrail_state["injection_assessment"] = {
             "is_injection": inj.is_injection,
@@ -121,21 +131,23 @@ class ConversationManager:
             "rule_id": inj.rule_id,
             "evidence_spans": inj.evidence_spans,
         }
-        flagged = (
-            pre.decision == GuardrailDecision.FLAG
-            or inj.decision == GuardrailDecision.FLAG
-        )
-        guardrail_state["flagged"] = flagged
 
         if inj.decision == GuardrailDecision.BLOCK:
-            msg = "I can only help with supported Steam support tasks."
-            self.sm.append_message(session.session_id, "assistant", msg)
+            self.sm.append_message(session.session_id, "assistant", _INJECTION_BLOCK_MESSAGE)
             return _reply(
-                msg, "deflection",
+                _INJECTION_BLOCK_MESSAGE, "deflection",
                 data={"deflection": {"rule_family": "prompt_injection", "severity": "critical"}},
             )
 
-        # ── 3. Intent classification ────────────────────────────────────
+        # ── 3. Flag carry-forward counters (module_4_planning §2.2) ─────
+        # Determine flagged state for this turn and update session counters.
+        current_turn_flagged = (
+            pre.decision == GuardrailDecision.FLAG
+            or inj.decision == GuardrailDecision.FLAG
+        )
+        flagged = self._update_flag_state(guardrail_state, current_turn_flagged)
+
+        # ── 4. Intent classification ────────────────────────────────────
         t0 = time.time()
         intent, params = classify(user_message, self.llm_client)
         params["user_input"] = user_message
@@ -146,7 +158,7 @@ class ConversationManager:
             user_message, intent, params, latency_intent,
         )
 
-        # ── 4. Route ────────────────────────────────────────────────────
+        # ── 5. Route ────────────────────────────────────────────────────
         if intent in _ACTION_INTENTS:
             result = self._handle_action(intent, params, session, flagged)
         elif intent == "out_of_scope":
@@ -157,16 +169,49 @@ class ConversationManager:
             return _reply(_OOS_MESSAGE, "out_of_scope")
         else:
             result = self._handle_rag(
-                user_message, intent, session, trace_id, turn_number, flagged
+                user_message, intent, session, guardrail_state,
+                trace_id, turn_number, flagged,
             )
 
         self.sm.append_message(session.session_id, "assistant", result["message"])
         return result
 
+    # ------------------------------------------------------------------
+    # Flag carry-forward logic  (module_4_planning §2.2)
+    # ------------------------------------------------------------------
+
+    @staticmethod
+    def _update_flag_state(guardrail_state: dict, current_turn_flagged: bool) -> bool:
+        """
+        Maintain flag_count_total and consecutive_flagged_turns in session state.
+        Returns the effective flagged bool for this turn (may be escalated).
+        """
+        flag_count_total = guardrail_state.get("flag_count_total", 0)
+        consecutive = guardrail_state.get("consecutive_flagged_turns", 0)
+
+        if current_turn_flagged:
+            flag_count_total += 1
+            consecutive += 1
+        else:
+            # One clean turn clears consecutive streak (module_4_planning §2.2 flag clearance)
+            consecutive = 0
+
+        guardrail_state["flag_count_total"] = flag_count_total
+        guardrail_state["consecutive_flagged_turns"] = consecutive
+
+        # Auto-escalate if repeated flagging threshold reached
+        effective_flagged = current_turn_flagged or (consecutive >= _CONSECUTIVE_FLAG_THRESHOLD)
+        guardrail_state["flagged"] = effective_flagged
+        return effective_flagged
+
+    # ------------------------------------------------------------------
+    # Action path
+    # ------------------------------------------------------------------
+
     def _handle_action(
         self, intent: str, params: dict, session, flagged: bool
     ) -> dict:
-        """Route to M3 dispatch() with M4 pre/post guardrail wrapping."""
+        """Route to M3 dispatch() with M4 post-validator."""
         before = copy.deepcopy(session.action_state)
         action_response: ActionResponse = dispatch(intent, params, session)
         after = copy.deepcopy(session.action_state)
@@ -195,6 +240,7 @@ class ConversationManager:
                 action="deflection",
             )
         elif validation.decision == "retry":
+            # Hard cap: one retry with retry_count=1 (module_4_planning §2.4)
             retry_val = validate(
                 action_response.message,
                 path="action",
@@ -210,6 +256,14 @@ class ConversationManager:
                 message = action_response.message
             elif retry_val.safe_response:
                 message = retry_val.safe_response.message
+                action_response = ActionResponse(
+                    success=False,
+                    message=message,
+                    data={"deflection": retry_val.safe_response.__dict__},
+                    needs_more_input=False,
+                    next_prompt=None,
+                    action="deflection",
+                )
             else:
                 message = action_response.message
         else:
@@ -223,18 +277,65 @@ class ConversationManager:
             data=action_response.data,
         )
 
+    # ------------------------------------------------------------------
+    # RAG path
+    # ------------------------------------------------------------------
+
     def _handle_rag(
         self,
         user_message: str,
         intent: str,
         session,
+        guardrail_state: dict,
         trace_id: str,
         turn_number: int,
         flagged: bool,
     ) -> dict:
-        """RAG chain for policy / informational questions."""
+        """
+        RAG chain for policy / informational questions.
+
+        Call order (per notices_for_other_modules.md §Member 2):
+            retrieve → detect_injection(user_msg, retrieved_snippets)
+            → generate → validate
+        Retrieved chunks are untrusted content and MUST be scanned
+        before they enter the prompt context.
+        """
+        # ── 2b. Retrieve first, then scan retrieved content ──────────────
+        t_retrieve = time.time()
+        chunks = retrieve(user_message, top_k=4)
+
+        # Scan retrieved KB snippets for injected content (untrusted source)
+        snippet_texts = [c.text for c in chunks]
+        inj_snippets = detect_injection(user_message, retrieved_snippets=snippet_texts)
+
+        if inj_snippets.decision == GuardrailDecision.BLOCK:
+            self.sm.append_message(session.session_id, "assistant", _INJECTION_BLOCK_MESSAGE)
+            return _reply(
+                _INJECTION_BLOCK_MESSAGE, "deflection",
+                data={"deflection": {
+                    "rule_family": "prompt_injection",
+                    "severity": "critical",
+                    "source": "retrieved_snippets",
+                }},
+            )
+
+        # If snippets triggered a flag, escalate flagged state for this turn
+        if inj_snippets.decision == GuardrailDecision.FLAG:
+            flagged = True
+            guardrail_state["flagged"] = True
+            guardrail_state["injection_assessment"]["evidence_spans"] = (
+                guardrail_state["injection_assessment"].get("evidence_spans", [])
+                + inj_snippets.evidence_spans
+            )
+
+        # ── Generate answer from pre-fetched chunks ──────────────────────
         t0 = time.time()
-        rag_result = rag_answer(user_message, self.llm_client, flagged=flagged)
+        rag_result = rag_answer(
+            user_message,
+            self.llm_client,
+            flagged=flagged,
+            chunks=chunks,          # skip re-retrieval; chunks already scanned
+        )
         latency_ms = (time.time() - t0) * 1000
 
         rag_logger.log_rag_query(
@@ -251,6 +352,7 @@ class ConversationManager:
             latency_ms,
         )
 
+        # ── Post-generation validation (M4) ─────────────────────────────
         validation = validate(
             rag_result.answer,
             path="rag",
@@ -266,6 +368,34 @@ class ConversationManager:
 
         if validation.pass_fail:
             message = rag_result.answer
+        elif validation.decision == "retry":
+            # One retry with stricter prompt (module_4_planning §2.4)
+            retry_result = rag_answer(
+                user_message,
+                self.llm_client,
+                flagged=True,       # force strict addendum on retry
+                chunks=chunks,
+            )
+            retry_val = validate(
+                retry_result.answer,
+                path="rag",
+                context=ValidationContext(
+                    retrieved_chunks=[
+                        {"chunk_id": c.chunk_id, "text": c.text}
+                        for c in retry_result.retrieved_chunks
+                    ],
+                    citations=retry_result.citations,
+                    flagged=True,
+                    retry_count=1,
+                ),
+            )
+            if retry_val.pass_fail:
+                message = retry_result.answer
+                rag_result = retry_result
+            elif retry_val.safe_response:
+                message = retry_val.safe_response.message
+            else:
+                message = retry_result.answer
         elif validation.safe_response:
             message = validation.safe_response.message
         else:

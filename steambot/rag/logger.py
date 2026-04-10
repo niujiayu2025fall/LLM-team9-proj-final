@@ -12,7 +12,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import List, Optional
 
-from rag.chain import RetrievedChunk
+from rag.chain import RetrievedChunk  # noqa: E402
 
 
 # ---------------------------------------------------------------------------
@@ -21,7 +21,10 @@ from rag.chain import RetrievedChunk
 
 def _log_dir(subdir: str = "") -> Path:
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-    base = Path("logs") / "runtime" / today
+    # Always write to project-root logs/ so M4 eval scripts can find them.
+    # Project root is two levels above this file (steambot/rag/logger.py → root).
+    project_root = Path(__file__).resolve().parent.parent.parent
+    base = project_root / "logs" / "runtime" / today
     path = base / subdir if subdir else base
     path.mkdir(parents=True, exist_ok=True)
     return path
@@ -86,8 +89,19 @@ def log_rag_query(
     latency_ms: float,
     generation_model: str = "qwen3-30b-a3b-fp8",
     top_k: int = 4,
+    query_id: Optional[str] = None,
 ) -> None:
-    """Log full RAG pipeline event (component: rag_pipeline)."""
+    """
+    Log full RAG pipeline event (component: rag_pipeline).
+
+    query_id: optional stable ID used by evals/pipeline/relevance.py
+              to match log entries against relevance_labels.jsonl.
+              Pass this when running evaluation runs.
+    """
+    metadata: dict = {"prompt_version": prompt_version}
+    if query_id is not None:
+        metadata["query_id"] = query_id
+
     event = {
         "event_id": str(uuid.uuid4()),
         "timestamp_utc": _now(),
@@ -121,9 +135,7 @@ def log_rag_query(
             "citations": citations,
             "grounded": grounded,
         },
-        "metadata": {
-            "prompt_version": prompt_version,
-        },
+        "metadata": metadata,
     }
     _write(event, "rag.jsonl")
 
