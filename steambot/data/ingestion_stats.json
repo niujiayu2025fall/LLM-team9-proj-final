@@ -1,0 +1,15 @@
+{
+  "timestamp_utc": "2026-04-11T05:00:24.954919+00:00",
+  "dry_run": false,
+  "reset": true,
+  "chroma_db_path": "/Users/umihuang/LLM-team9-proj/steambot/chroma_db",
+  "policy_collection": "steam_policies",
+  "games_collection": "steam_games",
+  "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "policy_source": "mock_kb_fallback",
+  "games_source": "steam_cache_fallback",
+  "policy_records_prepared": 31,
+  "game_records_prepared": 10,
+  "policy_records_upserted": 31,
+  "game_records_upserted": 10
+}

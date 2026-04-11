@@ -21,3 +21,10 @@
 {"query_id":"q21","query":"I played exactly 2 hours. Can I still get a refund?","relevant_chunk_ids":["steam_help_refunds_01#c06","steam_help_refunds_01#c20"]}
 {"query_id":"q22","query":"Game is unplayable due to a bug. Can I get a refund even if I played 5 hours?","relevant_chunk_ids":["steam_help_refunds_01#c14"]}
 {"query_id":"q23","query":"I bought a game exactly 14 days ago. Am I eligible for a refund?","relevant_chunk_ids":["steam_help_refunds_01#c07"]}
+{"query_id":"q24","query":"Can Steam refund a gift that was already redeemed?","relevant_chunk_ids":["steam_help_refunds_01#c09"]}
+{"query_id":"q25","query":"What should I do if my Steam payment was declined?","relevant_chunk_ids":["steam_help_payments_01#c02"]}
+{"query_id":"q26","query":"How do I recover my account if I cannot sign in?","relevant_chunk_ids":["steam_help_security_01#c07","steam_help_security_01#c02"]}
+{"query_id":"q27","query":"Where can I see Steam sale discounts and events?","relevant_chunk_ids":["steam_storefront_guide#c01","steam_storefront_guide#c02"]}
+{"query_id":"q28","query":"How can I verify corrupted game files on Steam?","relevant_chunk_ids":["steam_help_technical_01#c03"]}
+{"query_id":"q29","query":"Can in-game purchases be refunded within 48 hours?","relevant_chunk_ids":["steam_help_refunds_01#c04"]}
+{"query_id":"q30","query":"What happens if I issue a bank chargeback on Steam?","relevant_chunk_ids":["steam_help_payments_01#c05"]}
