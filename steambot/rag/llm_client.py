@@ -31,7 +31,8 @@ class LLMClient:
         )
         self.model = model or os.getenv("LLM_MODEL", "qwen3-30b-a3b-fp8")
         self.default_temperature = temperature
-        self._client = OpenAI(base_url=self.base_url, api_key="not-needed")
+        api_key = os.getenv("LLM_API_KEY", "not-needed")
+        self._client = OpenAI(base_url=self.base_url, api_key=api_key)
 
     def chat(self, prompt: str, temperature: float | None = None) -> str:
         """

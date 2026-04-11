@@ -1,2 +1,8 @@
 games.csv
 .claude/
+.env
+steambot/.env
+__pycache__/
+*.pyc
+chroma_db/
+steambot.db
