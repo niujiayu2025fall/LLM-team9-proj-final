@@ -23,11 +23,67 @@ from rag.vector_store import (
 )
 
 DEFAULT_POLICY_URLS = [
+    # ---------- Refunds & Purchases ----------
     "https://store.steampowered.com/steam_refunds/",
+    "https://help.steampowered.com/en/faqs/view/5FDE-BA65-ACCE-A411",  # Refund – general
+    "https://help.steampowered.com/en/faqs/view/6595-2566-DB5C-A4E7",  # Refund – in-game purchases
+    "https://help.steampowered.com/en/faqs/view/70E7-A494-1B3B-45C4",  # Refund – hardware
+    "https://help.steampowered.com/en/faqs/view/06B0-26E6-2CF8-254C",  # Payment methods
+    "https://help.steampowered.com/en/faqs/view/136D-0D2C-A5D7-E58D",  # Pending charges
+    "https://help.steampowered.com/en/faqs/view/6891-E071-C9D9-0134",  # Purchase issues
     "https://help.steampowered.com/en/wizard/HelpWithPurchase",
-    "https://help.steampowered.com/en/faqs/view/6891-E071-C9D9-0134",
-    "https://help.steampowered.com/en/faqs/view/06B0-26E6-2CF8-254C",
-    "https://help.steampowered.com/en/faqs/view/136D-0D2C-A5D7-E58D",
+    # ---------- Account ----------
+    "https://help.steampowered.com/en/faqs/view/7EFD-3CAE-64D3-1C31",  # Steam Guard
+    "https://help.steampowered.com/en/faqs/view/6D9D-9844-A6EF-6A95",  # Recover account
+    "https://help.steampowered.com/en/faqs/view/1D5F-2B72-D476-22A1",  # Change email
+    "https://help.steampowered.com/en/faqs/view/7EEF-3081-CF8C-6D17",  # Change password
+    "https://help.steampowered.com/en/faqs/view/0EE6-E9CA-CDA7-55D2",  # Change account name
+    "https://help.steampowered.com/en/faqs/view/48FF-8B5C-9741-5C97",  # Two-factor auth
+    "https://help.steampowered.com/en/faqs/view/71D2-94AE-33FB-6659",  # Account security
+    "https://help.steampowered.com/en/faqs/view/5816-F985-A5B4-E41E",  # Locked account
+    "https://help.steampowered.com/en/faqs/view/2F07-A543-F48C-CEF5",  # Account disabled
+    # ---------- Bans & Restrictions ----------
+    "https://help.steampowered.com/en/faqs/view/647C-A4D2-E702-8C0E",  # VAC bans
+    "https://help.steampowered.com/en/faqs/view/4F2E-AA61-8B5F-4A8B",  # Game bans
+    "https://help.steampowered.com/en/faqs/view/C6DE-CA9E-A3A8-AACA",  # Trade bans
+    "https://help.steampowered.com/en/faqs/view/0EFB-E82B-74EB-8F28",  # Community bans
+    # ---------- Wallet & Gifting ----------
+    "https://help.steampowered.com/en/faqs/view/01A4-D768-1B7C-931B",  # Steam Wallet
+    "https://help.steampowered.com/en/faqs/view/4A6F-34C2-1C51-50B6",  # Add funds
+    "https://help.steampowered.com/en/faqs/view/4B07-58FE-CB92-3D8E",  # Gifting
+    "https://help.steampowered.com/en/faqs/view/1B25-F924-EFD8-E4B3",  # Gift restrictions
+    # ---------- Family Sharing & Parental Controls ----------
+    "https://help.steampowered.com/en/faqs/view/CB89-B135-449B-E9F0",  # Family Sharing
+    "https://help.steampowered.com/en/faqs/view/B679-7587-49F2-E49B",  # Parental controls
+    # ---------- Steam Client ----------
+    "https://help.steampowered.com/en/faqs/view/3E62-7B26-A7B5-43C8",  # Download speeds
+    "https://help.steampowered.com/en/faqs/view/4025-4B0A-BBBB-0C21",  # Connection issues
+    "https://help.steampowered.com/en/faqs/view/7A05-10DB-BA5A-4A35",  # Game crashes
+    "https://help.steampowered.com/en/faqs/view/4D49-33E8-1DC4-0F3C",  # Verify game files
+    "https://help.steampowered.com/en/faqs/view/46AA-F46F-BBCA-A4AC",  # Steam overlay
+    "https://help.steampowered.com/en/faqs/view/68D2-35AB-09A9-7678",  # Big Picture mode
+    "https://help.steampowered.com/en/faqs/view/10C0-4D8C-5E9A-2EBF",  # Offline mode
+    # ---------- Trading Cards & Inventory ----------
+    "https://help.steampowered.com/en/faqs/view/49A3-7710-A1B5-4D78",  # Trading cards
+    "https://help.steampowered.com/en/faqs/view/A872-A291-0316-9026",  # Trading / trade holds
+    "https://help.steampowered.com/en/faqs/view/1B6A-5B73-B941-0850",  # Inventory / item issues
+    # ---------- Privacy & Legal ----------
+    "https://store.steampowered.com/privacy_agreement/",
+    "https://store.steampowered.com/subscriber_agreement/",
+    "https://store.steampowered.com/legal/",
+    # ---------- Developer / Steamworks ----------
+    "https://partner.steamgames.com/doc/gettingstarted",
+    "https://partner.steamgames.com/doc/store/retail_activation",
+    "https://partner.steamgames.com/doc/finance/taxfaq",
+    # ---------- Reviews & Community ----------
+    "https://help.steampowered.com/en/faqs/view/57B3-D1AB-B3A3-C7CD",  # Reviews
+    "https://help.steampowered.com/en/faqs/view/2571-71C2-3BB3-AF31",  # Discussions
+    "https://help.steampowered.com/en/faqs/view/CF15-52AE-E7AB-6C68",  # Profile
+    "https://help.steampowered.com/en/faqs/view/45A4-EB59-6F60-A79F",  # Screenshots
+    # ---------- Steam Deck & Hardware ----------
+    "https://www.steamdeck.com/en/tech/deck",
+    "https://help.steampowered.com/en/faqs/view/4E41-2352-C79C-1D35",  # Steam Deck FAQ
+    "https://store.steampowered.com/steam_hardware_refunds",
 ]
 
 USER_AGENT = (

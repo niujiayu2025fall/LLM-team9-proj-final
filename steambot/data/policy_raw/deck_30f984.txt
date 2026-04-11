@@ -1,0 +1,169 @@
+Steam Deck :: Tech Specs
+Steam Deck OLED
+Steam Deck LCD
+Dock
+Software
+Deck Verified
+Tech Specs
+Buy Now
+Change language
+English
+Español - España (Spanish - Spain)
+Français (French)
+Deutsch (German)
+Italiano (Italian)
+日本語 (Japanese)
+한국어 (Korean)
+繁體中文 (Traditional Chinese)
+Русский (Russian)
+Português - Brasil (Portuguese - Brazil)
+Български (Bulgarian)
+Español - Latinoamérica (Spanish - Latin America)
+简体中文 (Simplified Chinese)
+Čeština (Czech)
+Dansk (Danish)
+Nederlands (Dutch)
+Suomi (Finnish)
+Ελληνικά (Greek)
+Magyar (Hungarian)
+Norsk (Norwegian)
+Polski (Polish)
+Português (Portuguese - Portugal)
+Română (Romanian)
+Svenska (Swedish)
+ไทย (Thai)
+Türkçe (Turkish)
+Українська (Ukrainian)
+Tiếng Việt (Vietnamese)
+Bahasa Indonesia (Indonesian)
+Cancel [esc]
+Steam Deck OLED
+Steam Deck LCD
+Dock
+D-pad
+View
+Thumbstick / L3
+Trackpad
+Steam
+Left speaker
+7" touchscreen
+Thumbstick / R3
+Menu
+ABXY
+Trackpad
+Quick access
+Right speaker
+Mic
+L2
+L1
+Volume
+Headphone jack
+Fan
+Charging port
+Status LED
+Power button
+R1
+R2
+R4
+R5
+microSD card slot
+L4
+L5
+Speeds and Feeds
+Compute
+Processor
+7 nm AMD APU
+CPU: Zen 2 4c/8t, 2.4-3.5GHz (up to 448 GFlops FP32)
+GPU: 8 RDNA 2 CUs, 1.6GHz (1.6 TFlops FP32)
+APU power: 4-15W
+RAM
+16 GB LPDDR5 on-board RAM (5500 MT/s quad 32-bit channels)
+Storage
+Steam Deck 64GB*
+Steam Deck 256GB
+Steam Deck 512GB*
+All include high-speed microSD card slot
+*available while supplies last
+Controls and Input
+Gamepad controls
+A B X Y buttons
+D-pad
+L & R analog triggers
+L & R bumpers
+View & Menu buttons
+4 x assignable grip buttons
+Thumbsticks
+2 x full-size analog sticks with capacitive touch
+Haptics
+HD haptics
+Trackpads
+2 x 32.5mm square trackpads with haptic feedback
+Pressure-sensitivity for configurable click strength
+Gyro
+6-Axis IMU
+Display
+Resolution
+1280 x 800 X RGB
+Type
+Optically bonded IPS LCD for enhanced readability
+Display size
+7" diagonal
+Brightness
+400 nits typical
+Refresh rate
+60Hz
+Touch enabled
+Yes
+Light
+Ambient light sensor ALS
+Connectivity
+Bluetooth
+Bluetooth 5.0 (support for controllers, accessories and audio)
+Wi-Fi
+Dual-band Wi-Fi radio, 2.4GHz and 5GHz, 2 x 2 MIMO, IEEE 802.11a/b/g/n/ac
+Audio
+Channels
+Stereo with embedded DSP for an immersive listening experience
+Microphones
+Dual microphone array
+Headphone / mic jack
+3.5mm stereo headphone / headset jack
+Digital
+Multichannel audio via DisplayPort over USB-C, standard USB-C, or Bluetooth 5.0
+Power
+Input
+PD3.0 Type C power supply, 45W
+1.5m cable
+Battery
+40Whr battery. 2 - 8 hours of gameplay
+Expansion
+microSD
+UHS-I supports SD, SDXC and SDHC
+External connectivity for
+controllers & displays
+USB-C with DisplayPort 1.4 Alt-mode support; up to 8K @60Hz or 4K @120Hz, USB 3.2 Gen 2
+Size and Weight
+Size
+298mm x 117mm x 49mm
+Weight
+Approx. 669 grams
+Software
+Operating System
+SteamOS 3 (Arch-based)
+Desktop
+KDE Plasma
+Get your hands on Deck!
+Steam Deck is shipping now.
+Get yours
+About Us
+News & Updates
+Terms of Use
+Press Kit
+Jobs
+Privacy Policy
+Steam Partners
+Security
+Legal
+Steam
+Product specifications are subject to change.
+© 2022 Valve Corporation. All rights reserved. All trademarks property of their respective owners in the U.S. and other countries. Steam, the Steam logo, Steam Deck, and the Steam Deck logo are trademarks and/or registered trademarks of Valve Corporation in the U.S. and/or other countries.

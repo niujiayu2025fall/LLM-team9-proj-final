@@ -1,0 +1,409 @@
+Getting Started (Steamworks Documentation)
+Steamworks Documentation
+Documentation Home Page
+Getting Started
+Onboarding
+Steam Direct Fee
+Managing Your Steamworks Account
+User Permission: Receive Steamworks Communication
+Managing Applications
+Application Management Sharing
+Transferring Applications
+Bringing Mobile Games to Steam
+Content Survey
+Age Ratings in Indonesia
+Age Ratings Mandatory in Germany
+Frequently Asked Questions
+Store Presence
+Applications
+Branches (Betas)
+Builds
+Bundles
+Creating Bundles Across Multiple Developers/Publishers
+Demos
+Depots
+Downloadable Content (DLC)
+DLC Visibility
+Game Soundtracks on Steam
+Packages
+Autogrant Packages
+Creating and Configuring Deluxe Packs
+Platforms
+Developing for SteamOS and Linux
+Coming Soon
+Developer And Publisher Homepages
+Homepage Example
+Early Access
+Explain Your Editions
+Franchise Pages
+Free To Play Games
+Graphical Assets - Overview
+Artwork Overrides
+Community and Client Icons
+Event Graphical Assets
+Graphical Asset Rules
+Library Assets
+Store Graphical Assets
+Livestreaming
+Setting Up A Stream
+Frequently Asked Questions
+Broadcast Moderation and Adding Moderators
+Broadcast Viewership Statistics
+Livestreaming a Game Demo to the Steam Store
+Localization and Languages
+Languages Supported on Steam
+Pre-Purchasing on Steam
+Pricing
+Adding A New Currency
+Package Pricing CSV Import/Export
+Recurring Subscriptions
+Supported Currencies
+Promo Event Tools, Rules, and Guidelines
+Participating in Third-Party Sales Events
+Hosting Third-Party Sales Events
+Release Dates
+Release Options
+Release Process
+Removing a product from Steam
+Review Process
+Season Passes
+Steam China
+Steam Tags
+Store Page, Building and Editing
+Store Page Accolades
+Store Page Extra Asset Management
+Store Page Written Description
+Testing On Steam
+Top Sellers Lists
+Trailers
+Updating Your Game - Best Practices
+User Reviews
+Features
+Anti-cheat and Game Bans
+Anti-Cheat Integration
+Common Redistributables
+Enhanced Rich Presence
+Game Notifications
+Microtransactions (In-Game Purchases)
+Microtransactions Implementation Guide
+Recurring In-Game Billing
+Multiplayer
+Game Servers
+Steam Datagram Relay
+Steam Matchmaking & Lobbies
+Matchmaking based on skill
+Steam Networking
+Stats and Achievements
+Step by Step: Achievements
+Step by Step: Stats
+Steam Audio
+Steam Cloud
+Steam Cloud Play (Beta)
+Steam Community
+Steam DRM
+Steam Error Reporting
+Steam Families
+Steam HTML Surface
+Steam Input
+Action Manifest Files
+Action Set Layers
+Activators
+Browsing Configurations
+General Concepts
+Getting Started for Developers
+Getting Started for Players
+In-Game Actions File
+Input Source Modes
+Input Sources
+Legacy Mode Bindings
+Mode Shifting
+Mouse Regions
+Radial Menus
+Steam Input Devices
+Microsoft Xbox 360 Controller
+Microsoft Xbox One Controller
+Sony PlayStation 4 Controller
+Steam Controller
+Steam Input Gamepad Emulation - Best Practices
+Templates for In-Game Actions Files
+Touch Menus
+Uploading Steam Input Configs to Steam Workshop
+Steam Inventory Service
+Steam Inventory Item Accessories
+Steam Inventory Item Dynamic Properties
+Steam Inventory Item Store
+Steam Inventory Item Tags
+Steam Inventory Item Tools
+Steam Inventory Schema
+Steam Inventory Web Functions
+Steam Keys
+Steam Leaderboards
+Step by Step: Leaderboards
+Steam Overlay
+Steam Playtest
+Steam Remote Play
+Steam Screenshots
+Steam Timelines
+Steam Voice
+Steam Workshop
+Steam Workshop Implementation Guide
+Steam Workshop Item Tags
+Steam Workshop Item Versioning
+User Authentication and Ownership
+Virtual Reality
+SteamVR
+Application Settings for Virtual Reality
+SteamVR Input
+OpenVR
+SteamVR for Enterprise / Government Use
+Finance
+Developer Refund Reporting
+Reporting and Payments
+Reporting and Payments FAQ
+Taxes FAQ
+Sales and Marketing
+Advertising on Steam
+Best Practices, Marketing
+Community Moderation
+Adding Community Moderators
+Curators and Curator Connect
+Discounting
+Daily Deals
+Free to Keep (100% Discount)
+Free Weekends
+Seasonal Sales
+Events and Announcements Tools
+Events and Announcements Examples
+Embeddable Widgets
+Events and Announcements Review Step
+Events and Announcements Visibility
+Events and Announcements Visibility Stats Reporting
+Event Type: Major Update
+Event Type: Small Update / Patch Notes
+Importing HTML
+Sale Page Tools
+Sale Page Tools -- Information for Partners
+Sale Page Tools - Background Groupings
+Sale Page Tools - Livestreaming (Broadcasting)
+Sale Page Tools - Minimum Requirements
+Sale Page Tools - Section Types
+Sale Page Section: Apps And Bundles
+Features And Tools, Marketing
+Followers
+Google Analytics
+Points Shop Items
+Profile Features
+Steam Branding Guidelines
+Steam Community Items
+Store and Platform Traffic Reporting
+Store Widget
+Upcoming Steam Events
+Steam Next Fest
+Steam Next Fest - Tips
+Steam Next Fest: June 2026
+Steam Next Fest: October 2026
+Steam Themed Sale Events
+Steam Auto Battler RPG Fest 2026
+Steam Bullet Fest 2026
+Steam Cooking Fest 2026
+Steam Cyberpunk Fest 2026
+Steam Deckbuilders Fest 2026
+Steam Hidden Object Fest 2026
+Steam Medieval Fest 2026
+Steam Ocean Fest 2026
+Steam Party-Based RPG Fest 2026
+Steam Pins & Pegs Fest 2026
+Steam Programming Fest 2026
+Steam PvE Survival Crafting Fest 2026
+Steam Scream V Fest
+Steam Social Deduction Fest 2026
+Steam Train Fest 2026
+UTM Analytics
+Visibility on Steam
+Update Visibility Rounds
+Wishlists
+Wishlist Reporting
+Steamworks SDK
+Creating and using InstallScripts
+Creating a retail and "Gold Master" disk
+Steamworks API Overview
+Debugging the Steamworks API
+Steamworks API Example Application (SpaceWar)
+Updating Game Build
+Partial Depot Update Instructions
+Tip - Renaming a live exe
+Uploading to Steam
+Distributing Open Source Applications on Steam
+Distributing Source Engine Games / Mods
+Distributing Your Dedicated Game Server
+SteamPipe Local Content Server
+Web API Overview
+Authentication using Web API Keys
+Error Codes &amp;amp; Responses
+OAuth
+Accessibility Features
+Steam Deck
+Getting your game ready for Steam Deck
+How to debug Windows games on Steam Deck
+How to load and run games on Steam Deck
+Social Media Templates
+Steam Deck and Proton
+Steam Deck Brand Guidelines and Logos
+Steam Deck Compatibility Review Process
+Steam Deck Verified Landing Pages
+Steam Deck Developer Kits
+Steam Deck FAQ
+Steam Deck SVG Line Art
+Steamworks Virtual Conference: Steam Deck - Nov 12th 2021
+Steam Frame
+Connecting adb to Lepton
+How to load and run games on Steam Frame
+How to upload Android APKs to Steam
+OpenXR Game Engine Integrations
+Custom Engines
+Godot
+Unity
+Unreal Engine
+Setting up your Steam Frame for development
+Steam Frame Controllers
+Steam Frame Debugging
+What games can run standalone on Steam Frame
+Steam PC Café Program
+Licensees
+PC Café Requirements and Sign Up Instructions
+Getting Started
+Setup instructions for the PC Café model (incl. PC Café Server and Content Cache)
+Setup instructions for the VR arcade model
+Frequently Asked Questions
+Publishers
+Steamworks API Reference
+ISteamApps Interface
+ISteamClient Interface
+ISteamController Interface (Deprecated)
+ISteamFriends Interface
+ISteamGameCoordinator Interface
+ISteamGameServer Interface
+ISteamGameServerStats Interface
+ISteamHTMLSurface Interface
+ISteamHTTP Interface
+ISteamInput Interface
+ISteamInventory Interface
+ISteamMatchmaking Interface
+ISteamMatchmakingServers Interface
+ISteamMusic Interface
+ISteamNetworking Interface
+ISteamNetworkingMessages Interface
+ISteamNetworkingSockets Interface
+ISteamNetworkingUtils Interface
+ISteamParties Interface
+ISteamRemotePlay Interface
+ISteamRemoteStorage Interface
+ISteamScreenshots Interface
+ISteamTimeline
+ISteamUGC Interface
+ISteamUser Interface
+ISteamUserStats Interface
+ISteamUtils Interface
+ISteamVideo Interface
+SteamEncryptedAppTicket
+steamnetworkingtypes.h
+steam_api.h
+steam_gameserver.h
+Steamworks Web API Reference
+IBroadcastService Interface
+ICheatReportingService Interface
+ICloudService Interface
+IEconMarketService Interface
+IEconService Interface
+IGameInventory Interface
+IGameNotificationsService Interface
+IGameServersService Interface
+IInventoryService Interface
+ILobbyMatchmakingService Interface
+IPartnerFinancialsService Interface
+IPlayerService Interface
+IPublishedFileService Interface
+ISiteLicenseService Interface
+ISteamApps Interface
+ISteamCommunity Interface
+ISteamEconomy Interface
+ISteamGameServerStats Interface
+ISteamLeaderboards Interface
+ISteamMicroTxn Interface
+ISteamMicroTxnSandbox Interface
+ISteamNews Interface
+ISteamPublishedItemSearch Interface
+ISteamPublishedItemVoting Interface
+ISteamRemoteStorage Interface
+ISteamUserAuth Interface
+ISteamUser Interface
+ISteamUserStats Interface
+ISteamWebAPIUtil Interface
+IStoreService Interface
+IWorkshopService Interface
+Getting Started
+Steamworks Documentation
+>
+Getting Started
+The purpose of this documentation is to provide you with the information and resources you'll need to release your products on
+Steam
+, one of the leading entertainment platforms worldwide.
+In this section, you'll find information about becoming a Steamworks partner. Steamworks is a set of tools that enable you to distribute your product to Steam customers and a set of features you can use in your product, such as matchmaking, leaderboards, Steam Workshop, etc. The Steamworks partner portal is where you'll be able to manage each of your products, and your account and company information.
+If you're trying to just get up to speed on Steam, check out our
+quick-start guide here.
+Set Up Steamworks Account
+The first step in getting started is to sign up to become a Steamworks partner.
+Once you have set up your account and your bank, tax and company information has been verified, you can add more users and start to set up your first product, or "
+Application
+".
+Download the Steamworks SDK
+Once you have completed the onboarding process, you'll need to download the Steamworks SDK, which contains all the scripts and templates for building and uploading your product to Steam.
+You can download the latest version of the Steamworks SDK
+here
+and can learn more about the SDK in the
+Steamworks SDK
+documentation.
+Create your Steam build & depots
+To get your application up and running on Steam, you'll need to upload a build and configure a few settings. This process is outlined in detail in
+Uploading to Steam
+. When you want to build and test your application is up to you.
+Configure Steamworks features
+You are free to use as few or as many of Steamworks features as you like. For more information, see
+Features
+.
+Creating your store page & pricing
+While you're working on getting your application up and running, you can also be preparing the store presence for your game or software. If you have any questions during the process, you can ask questions or search for help in the Store Page/Marketing forums. For more information see
+Store Presence
+.
+Preparing for Release
+Most of the work to prepare your product for release on Steam can be done yourself through the tools and documentation. But once you get close to releasing, Valve will need to review your store page, proposed pricing, and game build.
+For a more detailed description, please see
+Review Process
+.
+Steamworks is the set of tools and services built by
+Valve
+that help you configure, manage, and operate your game on
+Steam
+.
+Documentation
+Home
+Getting Started
+Store Presence
+Features
+Finance
+Sales & Marketing
+Steamworks SDK
+Café Licensing
+Steam VR
+Resources
+Steam VR
+Steam PC Café Program
+Steamworks Discussions
+Steamworks Video Tutorials
+|
+Contact Support
+News & Updates
+Steamworks Blog
+Steam Blog
+Steam VR Blog
+Steam Deck Blog

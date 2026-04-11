@@ -40,8 +40,8 @@ User message: "{user_message}"
 # Keyword fallback rules — ordered by specificity
 _KEYWORD_RULES = [
     (re.compile(r"\b(refund|return|money back|get my money|bought by mistake)\b", re.I), "refund_request"),
-    (re.compile(r"\b(on sale|discount|deal|price drop|how much|current price|折扣|特价)\b", re.I), "sale_report"),
-    (re.compile(r"\b(recommend|suggestion|suggest|similar to|like .+, what|推荐)\b", re.I), "game_recommendation"),
+    (re.compile(r"\b(on sale|discount|deal|price drop|how much|current price)\b", re.I), "sale_report"),
+    (re.compile(r"\b(recommend|recommendation|suggestion|suggest|similar to|like .+, what)\b", re.I), "game_recommendation"),
 ]
 
 
