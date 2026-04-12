@@ -1,5 +1,5 @@
 {
-  "timestamp_utc": "2026-04-11T15:48:30.041026+00:00",
+  "timestamp_utc": "2026-04-12T02:47:18.036727+00:00",
   "dry_run": false,
   "reset": true,
   "chroma_db_path": "D:\\Desktop\\Spring term(2-4)\\LLM\\Final Project\\Final_Project_github\\LLM-team9-proj\\steambot\\chroma_db",
@@ -7,9 +7,9 @@
   "games_collection": "steam_games",
   "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
   "policy_source": "policy_dir",
-  "games_source": "steam_cache_fallback",
+  "games_source": "huggingface_stratified",
   "policy_records_prepared": 326,
-  "game_records_prepared": 116,
+  "game_records_prepared": 761,
   "policy_records_upserted": 326,
-  "game_records_upserted": 116
+  "game_records_upserted": 761
 }

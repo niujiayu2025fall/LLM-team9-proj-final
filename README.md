@@ -30,6 +30,32 @@ Open **http://localhost:8501** in your browser.
 
 ---
 
+## Bonus: public deploy (password-protected URL)
+
+Deploy a **Streamlit Community Cloud** app (or similar) and turn on the in-app password gate by setting **`APP_PASSWORD`** (environment variable or Streamlit **Secrets**). If `APP_PASSWORD` is unset, the UI behaves as usual for local development.
+
+### Streamlit Community Cloud (typical path)
+
+1. Push the repo to GitHub (instructor/TA must have access).
+2. Sign in at [Streamlit Community Cloud](https://streamlit.io/cloud), **New app** → pick this repo and branch.
+3. **Main file path:** `steambot/app.py`  
+   **Requirements file:** `steambot/requirements.txt`
+4. Under **Advanced settings** → **Secrets**, add at least:
+
+   ```toml
+   APP_PASSWORD = "choose-a-strong-demo-password"
+   LLM_API_KEY = "<student_id_for_course_endpoint>"
+   ```
+
+   (Optional) You can also set `LLM_BASE_URL` / `LLM_MODEL` if you ever override defaults.
+
+5. **ChromaDB is already committed** — `steambot/chroma_db/` (761 stratified games, ~11 MB) is checked in to the repo. Streamlit Cloud will clone it automatically; no build command or manual ingest step needed.
+
+6. Submit the **public app URL** and the **demo password** to the instructor (e.g. in Quercus comments or slide footnote).  
+   Keep `USE_STEAM_API=false` in Secrets to avoid rate-limit issues during the live demo.
+
+---
+
 ## System Architecture
 
 ```

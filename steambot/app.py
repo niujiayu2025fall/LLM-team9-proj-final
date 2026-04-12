@@ -57,6 +57,35 @@ st.set_page_config(
     initial_sidebar_state="expanded",
 )
 
+
+def _optional_deploy_password_gate() -> None:
+    """
+    Bonus deployment: require a password when APP_PASSWORD is set (env var or
+    Streamlit Cloud secrets). Omit locally for normal development.
+    """
+    secret_pw = ""
+    try:
+        secret_pw = str(st.secrets.get("APP_PASSWORD", "") or "").strip()
+    except (RuntimeError, FileNotFoundError, KeyError):
+        pass
+    pw = (os.getenv("APP_PASSWORD", "") or secret_pw).strip()
+    if not pw:
+        return
+    if st.session_state.get("_deploy_auth_ok"):
+        return
+    st.markdown("### SteamBot — demo access")
+    entered = st.text_input("Password", type="password", key="_deploy_pw")
+    if st.button("Continue"):
+        if entered == pw:
+            st.session_state["_deploy_auth_ok"] = True
+            st.rerun()
+        else:
+            st.error("Incorrect password.")
+    st.stop()
+
+
+_optional_deploy_password_gate()
+
 # ---------------------------------------------------------------------------
 # Custom CSS — Authentic Steam Store dark theme
 # Color palette from store.steampowered.com:

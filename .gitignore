@@ -4,5 +4,9 @@ games.csv
 steambot/.env
 __pycache__/
 *.pyc
-chroma_db/
+# Only ignore a chroma_db at the repo root (not steambot/chroma_db — that is committed for cloud deploy)
+/chroma_db/
 steambot.db
+# Streamlit Cloud / pptx temp files
+unpacked/
+~$*.pptx
