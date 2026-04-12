@@ -442,6 +442,132 @@ def _iter_csv_rows(csv_path: Path):
             yield normalized
 
 
+# ---------------------------------------------------------------------------
+# HuggingFace dataset source
+# ---------------------------------------------------------------------------
+
+_HF_DATASET_ID = "FronkonGames/steam-games-dataset"
+
+# Genre buckets for stratified sampling.
+# Keys are substrings matched against the game's genres field (case-insensitive).
+# Values are the per-bucket cap. Total across all buckets ≈ target sample size.
+_GENRE_BUCKETS: dict[str, int] = {
+    "action":        80,
+    "adventure":     70,
+    "rpg":           70,
+    "strategy":      60,
+    "simulation":    60,
+    "sports":        40,
+    "racing":        30,
+    "puzzle":        40,
+    "indie":         80,
+    "casual":        40,
+    "horror":        30,
+    "shooter":       40,
+    "platformer":    30,
+    "visual novel":  20,
+    "fighting":      20,
+    "mmo":           20,
+    "free to play":  40,
+    "early access":  30,
+    "other":         60,   # catch-all for unmatched genres
+}
+# Total cap = sum of bucket values = 860 + 60 other = ~920
+# Set slightly below 1000 so the caller can add the 150 steam_cache games on top
+
+
+def _assign_genre_bucket(genres_str: str) -> str:
+    """Return the first matching bucket key for a genres string, or 'other'."""
+    g = genres_str.lower()
+    for key in _GENRE_BUCKETS:
+        if key == "other":
+            continue
+        if key in g:
+            return key
+    return "other"
+
+
+def _stratified_sample_from_huggingface(
+    per_bucket_cap: dict[str, int] | None = None,
+    scan_limit: int = 50_000,
+) -> list[dict[str, Any]]:
+    """
+    Stream FronkonGames/steam-games-dataset from HuggingFace and return a
+    stratified sample with genre diversity.
+
+    Strategy:
+        - Maintain a count bucket per genre.
+        - Accept a game only if its genre bucket is not yet full.
+        - Stop as soon as ALL buckets are full OR scan_limit rows are read.
+
+    Args:
+        per_bucket_cap: Override the default _GENRE_BUCKETS caps.
+        scan_limit:     Safety cap on rows read from HuggingFace (avoids
+                        reading the full 122K when buckets fill quickly).
+
+    Returns:
+        List of normalised row dicts ready for normalize_game_row().
+    """
+    try:
+        from datasets import load_dataset  # type: ignore
+    except ImportError:
+        raise ImportError(
+            "Install the HuggingFace datasets library first:\n"
+            "    pip install datasets"
+        )
+
+    caps = per_bucket_cap or _GENRE_BUCKETS
+    counts: dict[str, int] = {k: 0 for k in caps}
+    results: list[dict[str, Any]] = []
+
+    print(f"Streaming {_HF_DATASET_ID} for stratified sample "
+          f"(target ~{sum(caps.values())} games across {len(caps)-1} genres)...")
+
+    dataset = load_dataset(
+        _HF_DATASET_ID,
+        split="train",
+        streaming=True,
+        trust_remote_code=False,
+    )
+
+    scanned = 0
+    for raw_row in dataset:
+        scanned += 1
+        if scanned > scan_limit:
+            print(f"  Scan limit ({scan_limit}) reached.")
+            break
+
+        row = {_normalize_column_name(k): str(v) if v is not None else ""
+               for k, v in raw_row.items()}
+
+        # Skip rows without a name
+        if not row.get("name", "").strip():
+            continue
+
+        bucket = _assign_genre_bucket(row.get("genres", ""))
+        if counts[bucket] >= caps[bucket]:
+            # Check if all buckets are full
+            if all(counts[k] >= caps[k] for k in caps):
+                print(f"  All genre buckets full after scanning {scanned} rows.")
+                break
+            continue
+
+        counts[bucket] += 1
+        results.append(row)
+
+        if scanned % 2000 == 0:
+            filled = sum(1 for k in caps if counts[k] >= caps[k])
+            print(f"  Scanned {scanned:,} | Collected {len(results):,} "
+                  f"| Buckets full: {filled}/{len(caps)}", end="\r", flush=True)
+
+    print(f"\n  Done. Collected {len(results):,} games from {scanned:,} rows scanned.")
+    print("  Genre distribution:")
+    for bucket, count in sorted(counts.items(), key=lambda x: -x[1]):
+        if count > 0:
+            print(f"    {bucket:<20} {count:>4} games")
+    return results
+
+
 def _load_games_cache(cache_path: Path) -> list[dict[str, Any]]:
     if not cache_path.exists():
         return []
@@ -477,7 +603,20 @@ def ingest_games_dataset(
     games_csv_path: Path,
     fallback_cache_path: Path | None = None,
     max_games: int | None = None,
+    auto_download: bool = True,
 ) -> tuple[list[ChunkRecord], str]:
+    """
+    Load game records for ChromaDB ingestion.
+
+    Priority order:
+        1. Local CSV at games_csv_path              (full 122K, fastest)
+        2. HuggingFace stratified sample (streaming) (if auto_download=True)
+        3. Local steam_cache.json fallback            (150 curated games)
+
+    When loading from HuggingFace, games are sampled across ~19 genre buckets
+    so the resulting ChromaDB collection is representative of the full dataset,
+    not biased toward any single genre.
+    """
     records: list[ChunkRecord] = []
     seen_ids: set[str] = set()
 
@@ -488,14 +627,35 @@ def ingest_games_dataset(
         seen_ids.add(record.id)
         records.append(record)
 
-    source = "games_csv"
+    # --- 1. Local CSV ---
     if games_csv_path.exists():
         for i, row in enumerate(_iter_csv_rows(games_csv_path), start=1):
             _append_row(row, i)
             if max_games and len(records) >= max_games:
                 break
-        return records, source
+        return records, "games_csv"
 
+    # --- 2. HuggingFace stratified sample ---
+    if auto_download:
+        try:
+            # Scale per-bucket caps proportionally to max_games if specified
+            caps = dict(_GENRE_BUCKETS)
+            if max_games:
+                total_default = sum(_GENRE_BUCKETS.values())
+                scale = max_games / total_default
+                caps = {k: max(1, int(v * scale)) for k, v in _GENRE_BUCKETS.items()}
+
+            hf_rows = _stratified_sample_from_huggingface(per_bucket_cap=caps)
+            for i, row in enumerate(hf_rows, start=1):
+                _append_row(row, i)
+            if records:
+                return records, "huggingface_stratified"
+        except ImportError as exc:
+            print(f"[ingest] HuggingFace skipped: {exc}")
+        except Exception as exc:
+            print(f"[ingest] HuggingFace failed: {exc}. Using cache fallback.")
+
+    # --- 3. Local cache fallback ---
     if fallback_cache_path:
         for i, row in enumerate(_load_games_cache(fallback_cache_path), start=1):
             _append_row(row, i)
@@ -503,6 +663,7 @@ def ingest_games_dataset(
                 break
         if records:
             return records, "steam_cache_fallback"
+
     return [], "empty"
 
 
@@ -511,6 +672,7 @@ def run_ingestion(
     dry_run: bool = False,
     scrape_policies: bool = False,
     max_games: int | None = None,
+    auto_download: bool = True,
 ) -> dict[str, Any]:
     cfg = load_vector_store_config()
     steambot_root = Path(__file__).resolve().parents[1]
@@ -532,6 +694,7 @@ def run_ingestion(
         games_csv_path=games_csv_path,
         fallback_cache_path=fallback_cache_path,
         max_games=max_games,
+        auto_download=auto_download,
     )
 
     if reset and not dry_run:
@@ -571,22 +734,47 @@ def run_ingestion(
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="M1 ingestion: ChromaDB setup + data ingestion")
-    parser.add_argument("--reset", action="store_true", help="Delete and recreate collections before ingest")
-    parser.add_argument("--dry-run", action="store_true", help="Prepare records but do not write to ChromaDB")
-    parser.add_argument(
-        "--scrape-policies",
-        action="store_true",
-        help="Scrape default Steam help URLs when policy_raw directory is empty",
+    parser = argparse.ArgumentParser(
+        description="M1 ingestion: ChromaDB setup + data ingestion",
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+        epilog="""
+Data source priority:
+  1. Local CSV  (steambot/data/steam_games.csv or STEAM_GAMES_CSV_PATH env)
+  2. HuggingFace auto-download with stratified genre sampling  [default]
+  3. steam_cache.json fallback (150 curated games)
+
+Examples:
+  # Recommended: stratified 1000-game sample from HuggingFace 122K dataset
+  python -m rag.ingest --reset --scrape-policies --max-games 1000
+
+  # Use local CSV if you have it
+  python -m rag.ingest --reset --max-games 5000
+
+  # Skip HuggingFace (offline / CI mode)
+  python -m rag.ingest --reset --no-auto-download
+        """,
     )
-    parser.add_argument("--max-games", type=int, default=None, help="Optional cap for games ingested")
+    parser.add_argument("--reset", action="store_true",
+                        help="Delete and recreate ChromaDB collections before ingest")
+    parser.add_argument("--dry-run", action="store_true",
+                        help="Prepare records but do not write to ChromaDB")
+    parser.add_argument("--scrape-policies", action="store_true",
+                        help="Scrape Steam Help Center URLs (policy_raw dir must be empty)")
+    parser.add_argument("--max-games", type=int, default=1000,
+                        help="Max games to ingest (default: 1000 stratified across genres). "
+                             "Use 0 for no cap (full 122K, ~1 hour).")
+    parser.add_argument("--no-auto-download", action="store_true",
+                        help="Skip HuggingFace download; use local CSV or cache fallback only")
     args = parser.parse_args()
+
+    max_games = None if args.max_games == 0 else args.max_games
 
     stats = run_ingestion(
         reset=args.reset,
         dry_run=args.dry_run,
         scrape_policies=args.scrape_policies,
-        max_games=args.max_games,
+        max_games=max_games,
+        auto_download=not args.no_auto_download,
     )
     print(json.dumps(stats, ensure_ascii=True, indent=2))
 
