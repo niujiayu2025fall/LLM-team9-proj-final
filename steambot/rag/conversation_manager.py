@@ -148,8 +148,16 @@ class ConversationManager:
         flagged = self._update_flag_state(guardrail_state, current_turn_flagged)
 
         # ── 4. Intent classification ────────────────────────────────────
+        # If there is an active mid-turn action flow (e.g. refund step 1-4),
+        # skip the classifier and continue with the in-progress intent.
+        # Without this, user replies like "2026-04-01" (a date answer) would
+        # be mis-classified as out_of_scope and break the multi-turn flow.
         t0 = time.time()
-        intent, params = classify(user_message, self.llm_client)
+        active_intent = _get_active_intent(session)
+        if active_intent:
+            intent, params = active_intent, {}
+        else:
+            intent, params = classify(user_message, self.llm_client)
         params["user_input"] = user_message
         latency_intent = (time.time() - t0) * 1000
 
@@ -413,8 +421,29 @@ class ConversationManager:
 
 
 # ---------------------------------------------------------------------------
-# Helper
+# Helpers
 # ---------------------------------------------------------------------------
+
+def _get_active_intent(session) -> Optional[str]:
+    """
+    Return the in-progress action intent if the session is mid-flow, else None.
+
+    Checks for active multi-turn state machines in session.action_state.
+    This prevents the classifier from mis-labelling user replies (e.g. a date
+    "2026-04-01" or a number "1.5") as out_of_scope during an ongoing flow.
+    """
+    action_state = session.action_state
+
+    # Refund flow: step 0 means just starting (game name not yet given),
+    # steps 1-4 mean we are mid-conversation and must continue.
+    refund = action_state.get("refund", {})
+    if refund and isinstance(refund.get("step"), int) and 0 <= refund["step"] <= 4:
+        return "refund_request"
+
+    # Extend here if sale_report or game_recommendation become multi-turn.
+
+    return None
+
 
 def _reply(
     message: str,
