@@ -42,8 +42,8 @@ def _load_logo_b64() -> str:
         raw = _LOGO_PATH.read_bytes()
         b64 = base64.b64encode(raw).decode()
         return f"data:image/svg+xml;base64,{b64}"
-    # Fallback to CDN
-    return "https://store.cloudflare.steamstatic.com/public/shared/images/header/logo_steam.svg"
+    # No CDN fallback — return empty string to avoid network hang
+    return ""
 
 _LOGO_SRC = _load_logo_b64()
 
@@ -71,7 +71,7 @@ st.set_page_config(
 # ---------------------------------------------------------------------------
 st.markdown("""
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+/* Google Fonts removed — CDN is blocked in some regions; using system fonts instead */
 
 /* ============================
    GLOBAL OVERRIDES
