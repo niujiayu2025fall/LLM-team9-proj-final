@@ -1,8 +1,8 @@
 {
   "faithfulness": {
     "evaluator": "faithfulness",
-    "total": 0,
-    "pass_rate": 0.0
+    "total": 20,
+    "pass_rate": 1.0
   },
   "relevance": {
     "evaluator": "relevance",
