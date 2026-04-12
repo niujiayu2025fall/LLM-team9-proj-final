@@ -171,6 +171,16 @@ def mock_search(query: str, liked_games: list, top_k: int = _TOP_K) -> list:
     platform_keywords = {"windows", "mac", "linux", "pc"}
     liked_lower = [g.lower() for g in liked_games]
 
+    # Look up the actual genres of liked games from the cache
+    liked_genres: set = set()
+    for liked in liked_lower:
+        for g in games:
+            name = g.get("name", "").lower()
+            if name == liked or liked in name:
+                for genre in g.get("genres", []):
+                    liked_genres.add(genre.lower())
+                break
+
     scored = []
     for game in games:
         score = 0.0
@@ -178,21 +188,24 @@ def mock_search(query: str, liked_games: list, top_k: int = _TOP_K) -> list:
         game_platforms = game.get("platforms", {})
         name_lower = game.get("name", "").lower()
 
+        # Genre match against query keywords
         for genre in game_genres:
             for kw in keywords:
                 if kw in genre or genre in kw:
                     score += 2.0
-            for liked in liked_lower:
-                if any(liked in g or g in liked for g in game_genres):
-                    score += 1.0
-                    break
+
+        # Genre match against liked games' genres (strong boost)
+        for genre in game_genres:
+            if genre in liked_genres:
+                score += 3.0
 
         for pkw in platform_keywords:
             if pkw in keywords and game_platforms.get(pkw, False):
                 score += 1.0
 
-        score += game.get("metacritic_score", 70) * 0.01
-        score += game.get("steam_rating", 70) * 0.005
+        # Smaller quality weight so genre matching dominates
+        score += game.get("metacritic_score", 70) * 0.005
+        score += game.get("steam_rating", 70) * 0.002
         price = game.get("price", 0)
         score -= (price / 10) * 0.5
 

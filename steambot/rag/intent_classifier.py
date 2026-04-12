@@ -44,6 +44,32 @@ _KEYWORD_RULES = [
     (re.compile(r"\b(recommend|recommendation|suggestion|suggest|similar to|like .+, what)\b", re.I), "game_recommendation"),
 ]
 
+_SKIP_WORDS = {
+    "games", "something", "me", "you", "them", "it", "this",
+    "some", "any", "more", "other", "similar", "recommend", "game",
+}
+
+
+def _extract_rec_params(message: str) -> dict:
+    """Extract liked_games from 'like X', 'similar to X', 'enjoy/love/played X'."""
+    params: dict = {"query": message}
+    liked = []
+    # Match one-to-four consecutive Title-Case words after trigger verbs
+    pat = re.compile(
+        r"\b(?:like|similar to|enjoy|love|played)\s+"
+        r"([A-Z][a-zA-Z0-9':!\-]{1,20}"
+        r"(?:\s+[A-Z][a-zA-Z0-9':!\-]{1,20}){0,3})",
+        re.I,
+    )
+    for m in pat.finditer(message):
+        candidate = m.group(1).strip()
+        # Require actual uppercase first letter (re.I can match lowercase too)
+        if candidate[0].isupper() and candidate.lower() not in _SKIP_WORDS:
+            liked.append(candidate)
+    if liked:
+        params["liked_games"] = liked
+    return params
+
 
 def classify(user_message: str, llm_client=None) -> Tuple[str, dict]:
     """
@@ -74,5 +100,8 @@ def _classify_with_llm(user_message: str, llm_client) -> Tuple[str, dict]:
 def _classify_with_keywords(user_message: str) -> Tuple[str, dict]:
     for pattern, intent in _KEYWORD_RULES:
         if pattern.search(user_message):
-            return intent, {}
+            params: dict = {}
+            if intent == "game_recommendation":
+                params = _extract_rec_params(user_message)
+            return intent, params
     return "out_of_scope", {}
