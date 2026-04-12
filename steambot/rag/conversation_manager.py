@@ -220,6 +220,9 @@ class ConversationManager:
         self, intent: str, params: dict, session, flagged: bool
     ) -> dict:
         """Route to M3 dispatch() with M4 post-validator."""
+        # Inject llm_client so recommendation action can generate LLM narratives
+        if intent == "game_recommendation" and self.llm_client is not None:
+            params["_llm_client"] = self.llm_client
         before = copy.deepcopy(session.action_state)
         action_response: ActionResponse = dispatch(intent, params, session)
         after = copy.deepcopy(session.action_state)
