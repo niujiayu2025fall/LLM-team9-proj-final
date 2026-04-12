@@ -1,9 +1,21 @@
-langchain>=0.2.0
-langchain-community>=0.2.0
+# Core ML / Vector Store
 chromadb>=0.5.0
 sentence-transformers>=3.0.0
-streamlit>=1.35.0
+
+# LLM Client (OpenAI-compatible endpoint)
 openai>=1.30.0
+
+# Environment & HTTP
 python-dotenv>=1.0.0
-pytest>=8.0.0
 requests>=2.31.0
+
+# Frontend
+streamlit>=1.35.0
+
+# Testing
+pytest>=8.0.0
+
+# HuggingFace dataset auto-download (used by M1 ingestion)
+# Required only for: python -m rag.ingest --reset --max-games 1000
+# Skip with --no-auto-download flag if offline
+datasets>=2.14.0
