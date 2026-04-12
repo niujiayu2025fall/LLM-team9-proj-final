@@ -1,8 +1,8 @@
 {
-  "timestamp_utc": "2026-04-11T15:48:30.041026+00:00",
+  "timestamp_utc": "2026-04-12T01:43:20.022342+00:00",
   "dry_run": false,
   "reset": true,
-  "chroma_db_path": "D:\\Desktop\\Spring term(2-4)\\LLM\\Final Project\\Final_Project_github\\LLM-team9-proj\\steambot\\chroma_db",
+  "chroma_db_path": "C:\\Users\\nolan\\MMA\\LLM-team9-proj\\steambot\\chroma_db",
   "policy_collection": "steam_policies",
   "games_collection": "steam_games",
   "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",

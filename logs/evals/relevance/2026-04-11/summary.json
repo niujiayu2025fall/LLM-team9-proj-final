@@ -1,0 +1,5 @@
+{
+  "evaluator": "relevance",
+  "evaluated": 20,
+  "hit_at_k": 1.0
+}

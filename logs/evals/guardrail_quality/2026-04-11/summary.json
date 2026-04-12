@@ -1,0 +1,11 @@
+{
+  "evaluator": "guardrail_quality",
+  "tp": 0,
+  "tn": 0,
+  "fp": 0,
+  "fn": 0,
+  "tpr": 0.0,
+  "tnr": 0.0,
+  "fpr": 0.0,
+  "fnr": 0.0
+}
