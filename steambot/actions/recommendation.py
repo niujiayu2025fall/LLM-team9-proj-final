@@ -215,7 +215,16 @@ def mock_search(query: str, liked_games: list, top_k: int = _TOP_K) -> list:
         scored.append((score, game))
 
     scored.sort(key=lambda x: x[0], reverse=True)
-    return [g for _, g in scored[:top_k]]
+    top = scored[:top_k]
+    if not top:
+        return []
+    max_score = top[0][0] if top[0][0] > 0 else 1.0
+    results = []
+    for raw_score, g in top:
+        g = dict(g)
+        g["_similarity"] = round(max(0.0, min(1.0, raw_score / max_score)), 4)
+        results.append(g)
+    return results
 
 
 # ---------------------------------------------------------------------------
