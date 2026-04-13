@@ -152,11 +152,15 @@ class ConversationManager:
         # skip the classifier and continue with the in-progress intent.
         # Without this, user replies like "2026-04-01" (a date answer) would
         # be mis-classified as out_of_scope and break the multi-turn flow.
+        # Exception: cancel/policy questions always escape the active flow.
         t0 = time.time()
         active_intent = _get_active_intent(session)
-        if active_intent:
+        if active_intent and not _is_flow_escape(user_message):
             intent, params = active_intent, {}
         else:
+            if active_intent and _is_flow_escape(user_message):
+                # User escaped the active flow — clear its state
+                session.action_state.pop("refund", None)
             intent, params = classify(user_message, self.llm_client)
         params["user_input"] = user_message
         latency_intent = (time.time() - t0) * 1000
@@ -426,6 +430,24 @@ class ConversationManager:
 # ---------------------------------------------------------------------------
 # Helpers
 # ---------------------------------------------------------------------------
+
+import re as _re
+
+_ESCAPE_PATTERN = _re.compile(
+    r"\b(cancel|stop|quit|exit|never mind|forget it|abort|"
+    r"what is|what are|how does|how do|tell me about|explain|describe)\b",
+    _re.I,
+)
+
+def _is_flow_escape(user_message: str) -> bool:
+    """Return True if the message should break out of any active multi-turn flow.
+
+    Covers two cases:
+    - Explicit cancellation: "cancel", "stop", "never mind", etc.
+    - Policy / info questions: "what is the refund policy?", "how do refunds work?"
+    """
+    return bool(_ESCAPE_PATTERN.search(user_message))
+
 
 def _get_active_intent(session) -> Optional[str]:
     """
