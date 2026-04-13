@@ -845,7 +845,7 @@ for msg in st.session_state.messages:
             )
         else:
             # Intent tag
-            display_intent = "policy_qa" if intent == "out_of_scope" else intent
+            display_intent = "policy_qa" if intent in ("out_of_scope", "policy_question") else intent
             if display_intent and display_intent not in ("", "error"):
                 st.markdown(f'<span class="intent-tag">{display_intent}</span>', unsafe_allow_html=True)
             st.markdown(f'<div class="bot-bubble">{content}</div>', unsafe_allow_html=True)
