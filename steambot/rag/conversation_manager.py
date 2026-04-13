@@ -173,13 +173,15 @@ class ConversationManager:
         # ── 5. Route ────────────────────────────────────────────────────
         if intent in _ACTION_INTENTS:
             result = self._handle_action(intent, params, session, flagged)
-        elif intent == "out_of_scope":
+        else:
+            # out_of_scope and any other intent → always try RAG first.
+            # RAG retrieves from the Steam policy KB; if no relevant chunks
+            # are found, _handle_rag returns a graceful "I don't know" reply.
+            # This allows policy questions ("What is the refund policy?") to
+            # get real answers instead of a hard deflection.
             rag_logger.log_out_of_scope(
                 session.session_id, turn_number, trace_id, user_message, latency_intent
             )
-            self.sm.append_message(session.session_id, "assistant", _OOS_MESSAGE)
-            return _reply(_OOS_MESSAGE, "out_of_scope")
-        else:
             result = self._handle_rag(
                 user_message, intent, session, guardrail_state,
                 trace_id, turn_number, flagged,
