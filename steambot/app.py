@@ -117,18 +117,10 @@ html, body, .stApp {
 header {visibility: hidden; height: 0 !important; min-height: 0 !important;}
 footer {visibility: hidden;}
 
-/* Sidebar expand/collapse toggle — always visible and clickable */
-[data-testid="collapsedControl"] {
-    visibility: visible !important;
-    display: flex !important;
-    opacity: 1 !important;
-    pointer-events: auto !important;
-    z-index: 999999 !important;
-    background: #171a21 !important;
-    color: #66c0f4 !important;
-    border: 1px solid #2a3f5f !important;
-    border-radius: 4px !important;
-}
+/* Hide the sidebar collapse/expand arrow — sidebar is always visible */
+[data-testid="collapsedControl"] { display: none !important; }
+button[kind="header"] { display: none !important; }
+[data-testid="stSidebarCollapseButton"] { display: none !important; }
 
 /* Sidebar */
 section[data-testid="stSidebar"] {
@@ -593,60 +585,6 @@ cm = get_conversation_manager()
 
 
 # ---------------------------------------------------------------------------
-# Floating sidebar toggle — searches every accessible frame for the toggle button
-st.markdown("""
-<div id="sidebar-toggle-btn" title="Toggle sidebar">☰</div>
-<script>
-(function() {
-    function clickSidebarToggle() {
-        // Try current document first
-        var btn = document.querySelector('[data-testid="collapsedControl"]');
-        if (btn) { btn.click(); return; }
-        // Try parent frames (works when not cross-origin)
-        try {
-            btn = window.parent.document.querySelector('[data-testid="collapsedControl"]');
-            if (btn) { btn.click(); return; }
-        } catch(e) {}
-        // Walk all iframes in parent
-        try {
-            var frames = window.parent.document.querySelectorAll('iframe');
-            for (var i = 0; i < frames.length; i++) {
-                try {
-                    btn = frames[i].contentDocument.querySelector('[data-testid="collapsedControl"]');
-                    if (btn) { btn.click(); return; }
-                } catch(e) {}
-            }
-        } catch(e) {}
-    }
-    document.getElementById('sidebar-toggle-btn').addEventListener('click', function() {
-        clickSidebarToggle();
-    });
-})();
-</script>
-<style>
-#sidebar-toggle-btn {
-    position: fixed;
-    top: 14px;
-    left: 14px;
-    z-index: 9999999;
-    background: #1b2838;
-    color: #66c0f4;
-    border: 1px solid #4a7fa5;
-    border-radius: 6px;
-    width: 36px;
-    height: 36px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 20px;
-    cursor: pointer;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.5);
-    user-select: none;
-}
-#sidebar-toggle-btn:hover { background: #2a475e; border-color: #66c0f4; }
-</style>
-""", unsafe_allow_html=True)
-
 # Sidebar — Quick Demo Scenarios
 # ---------------------------------------------------------------------------
 with st.sidebar:
