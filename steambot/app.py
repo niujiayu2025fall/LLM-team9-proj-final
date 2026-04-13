@@ -387,6 +387,18 @@ section[data-testid="stSidebar"] button:hover {
     border: 1px solid rgba(169,68,66,.2);
     border-left: 3px solid #a94442;
 }
+.out-of-scope-bubble {
+    background: #1e2a38;
+    color: #8fa4b8;
+    padding: .75rem 1rem;
+    border-radius: 3px;
+    margin: .5rem 0;
+    max-width: 85%;
+    font-size: .9rem;
+    line-height: 1.55;
+    border-left: 3px solid #4a6278;
+    font-style: italic;
+}
 .deflection-badge {
     display: inline-block;
     background: rgba(169,68,66,.15);
@@ -837,18 +849,24 @@ for msg in st.session_state.messages:
     if role == "user":
         st.markdown(f'<div class="user-bubble">{content}</div>', unsafe_allow_html=True)
     else:
-        # Detect deflection / guardrail
         is_deflection = intent == "deflection" or "deflection" in data
+        is_out_of_scope = intent == "out_of_scope"
 
         if is_deflection:
+            # Guardrail triggered — red badge + red bubble
             deflection_html = render_deflection(data)
             st.markdown(
                 f'{deflection_html}<div class="deflection-bubble">{content}</div>',
                 unsafe_allow_html=True,
             )
+        elif is_out_of_scope:
+            # Out of scope — muted grey-blue italic bubble
+            st.markdown(
+                f'<div class="out-of-scope-bubble">⚠ {content}</div>',
+                unsafe_allow_html=True,
+            )
         else:
-            # Intent tag
-            display_intent = "policy_qa" if intent in ("out_of_scope", "policy_question") else intent
+            display_intent = "policy_qa" if intent == "policy_question" else intent
             if display_intent and display_intent not in ("", "error"):
                 st.markdown(f'<span class="intent-tag">{display_intent}</span>', unsafe_allow_html=True)
             st.markdown(f'<div class="bot-bubble">{content}</div>', unsafe_allow_html=True)

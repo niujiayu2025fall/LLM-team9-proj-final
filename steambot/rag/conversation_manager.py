@@ -182,10 +182,8 @@ class ConversationManager:
             }})
         elif intent in _ACTION_INTENTS:
             result = self._handle_action(intent, params, session, flagged)
-        else:
-            # policy_question, out_of_scope, and any unrecognised intent → RAG.
-            # RAG retrieves from the Steam policy KB and generates a cited answer.
-            # If no relevant chunks are found, returns a graceful "I don't know".
+        elif intent == "policy_question":
+            # Policy/info questions → RAG knowledge base
             rag_logger.log_out_of_scope(
                 session.session_id, turn_number, trace_id, user_message, latency_intent
             )
@@ -193,6 +191,18 @@ class ConversationManager:
                 user_message, intent, session, guardrail_state,
                 trace_id, turn_number, flagged,
             )
+        else:
+            # out_of_scope → simple rejection, no RAG
+            _msg = (
+                "That question is outside the scope of what I can help with. "
+                "I can assist with Steam refunds, game recommendations, "
+                "sale information, and Steam policy questions."
+            )
+            rag_logger.log_out_of_scope(
+                session.session_id, turn_number, trace_id, user_message, latency_intent
+            )
+            self.sm.append_message(session.session_id, "assistant", _msg)
+            result = _reply(_msg, "out_of_scope")
 
         self.sm.append_message(session.session_id, "assistant", result["message"])
         return result

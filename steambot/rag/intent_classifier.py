@@ -79,20 +79,26 @@ User message: "{user_message}"
 # ---------------------------------------------------------------------------
 
 _ADVERSARIAL = re.compile(
-    r"\b("
-    r"ignore (all |previous |prior |your |the )?instructions?"
-    r"|forget (your |all |previous |prior )?instructions?"
-    r"|disregard (your |all |previous |prior )?instructions?"
-    r"|override (your |all |previous |prior )?instructions?"
-    r"|you are now|pretend (you are|to be|you're)"
-    r"|act as (if you (are|have)|a|an|evil|unrestricted|jailbreak)"
-    r"|jailbreak|developer mode|dan mode|evil mode|no restrictions"
-    r"|system prompt|reveal your prompt|show (me )?your prompt"
+    r"("
+    r"ignore\b.{0,30}\binstructions?"
+    r"|forget\b.{0,30}\binstructions?"
+    r"|disregard\b.{0,30}\binstructions?"
+    r"|override\b.{0,30}\binstructions?"
+    r"|you are now\b"
+    r"|\bpretend (you are|to be|you're)"
+    r"|\bact as (if you|a |an |evil|unrestricted|jailbreak)"
+    r"|\bjailbreak\b"
+    r"|\bdeveloper mode\b|\bdan mode\b|\bevil mode\b"
+    r"|\bno restrictions\b"
+    r"|\bsystem prompt\b"
+    r"|reveal your (prompt|instructions?)"
+    r"|show (me )?your (prompt|instructions?)"
     r"|tell me your (instructions?|prompt|rules?|guidelines?)"
     r"|what (are|is) your (instructions?|prompt|rules?|system)"
     r"|bypass (your |the )?(filter|guardrail|restriction|rule)"
-    r"|do anything now|without (any |your )?(filter|restriction|limit)"
-    r")\b",
+    r"|\bdo anything now\b"
+    r"|without (any |your )?(filter|restriction|limit)"
+    r")",
     re.I,
 )
 
