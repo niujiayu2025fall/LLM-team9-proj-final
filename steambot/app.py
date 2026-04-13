@@ -117,10 +117,12 @@ html, body, .stApp {
 header {visibility: hidden; height: 0 !important; min-height: 0 !important;}
 footer {visibility: hidden;}
 
-/* Hide the sidebar collapse/expand arrow — sidebar is always visible */
-[data-testid="collapsedControl"] { display: none !important; }
-button[kind="header"] { display: none !important; }
+/* Lock sidebar open — hide every possible collapse/expand control */
+[data-testid="collapsedControl"]        { display: none !important; }
 [data-testid="stSidebarCollapseButton"] { display: none !important; }
+[data-testid="stSidebarNavCollapseIcon"]{ display: none !important; }
+section[data-testid="stSidebar"] > div:first-child > div > button { display: none !important; }
+section[data-testid="stSidebar"] button[kind="header"] { display: none !important; }
 
 /* Sidebar */
 section[data-testid="stSidebar"] {
