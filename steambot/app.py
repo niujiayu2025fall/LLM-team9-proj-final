@@ -124,6 +124,18 @@ footer {visibility: hidden;}
 section[data-testid="stSidebar"] > div:first-child > div > button { display: none !important; }
 section[data-testid="stSidebar"] button[kind="header"] { display: none !important; }
 
+/* Force sidebar visible regardless of stored collapsed state */
+section[data-testid="stSidebar"] {
+    transform: none !important;
+    min-width: 336px !important;
+    width: 336px !important;
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    left: 0 !important;
+    position: relative !important;
+}
+
 /* Sidebar */
 section[data-testid="stSidebar"] {
     background: #171a21 !important;
@@ -587,6 +599,17 @@ cm = get_conversation_manager()
 
 
 # ---------------------------------------------------------------------------
+# Auto-expand sidebar on load (in case browser stored collapsed state)
+st.markdown("""
+<script>
+(function tryExpand() {
+    var btn = document.querySelector('[data-testid="collapsedControl"]');
+    if (btn) { btn.click(); return; }
+    setTimeout(tryExpand, 300);
+})();
+</script>
+""", unsafe_allow_html=True)
+
 # Sidebar — Quick Demo Scenarios
 # ---------------------------------------------------------------------------
 with st.sidebar:
