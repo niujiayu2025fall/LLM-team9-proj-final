@@ -1,6 +1,8 @@
 # Core ML / Vector Store
 chromadb>=0.5.0
-sentence-transformers>=3.0.0
+# sentence-transformers is optional — app falls back to keyword search without it
+# Uncomment below only if running locally with enough RAM (requires PyTorch ~1GB)
+# sentence-transformers>=3.0.0
 
 # LLM Client (OpenAI-compatible endpoint)
 openai>=1.30.0
