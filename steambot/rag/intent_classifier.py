@@ -58,7 +58,7 @@ _POLICY_QUESTION = re.compile(
 # Keyword fallback rules — ordered by specificity
 _KEYWORD_RULES = [
     # refund_request: only when user wants to DO a refund, not ask about policy
-    (re.compile(r"\b(i want to refund|refund my|request a refund|get a refund for|money back|bought by mistake)\b", re.I), "refund_request"),
+    (re.compile(r"\b(i want (a |to )?refund|refund my|request a refund|get a refund for|money back|bought by mistake|can i (get |have )?a refund)\b", re.I), "refund_request"),
     (re.compile(r"\b(on sale|discount|deal|price drop|how much|current price)\b", re.I), "sale_report"),
     (re.compile(r"\b(recommend|recommendation|suggestion|suggest|similar to|like .+, what)\b", re.I), "game_recommendation"),
 ]
