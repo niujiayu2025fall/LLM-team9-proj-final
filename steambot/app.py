@@ -112,22 +112,22 @@ html, body, .stApp {
 .stApp {
     background: linear-gradient(180deg, #1b2838 0%, #1b2838 100%);
 }
-/* Hide Streamlit branding but keep sidebar toggle */
+/* Hide Streamlit branding */
 #MainMenu {visibility: hidden;}
-header {
-    background: #1b2838 !important;
-}
-header [data-testid="stToolbar"] {display: none;}
-header [data-testid="stDecoration"] {display: none;}
+header {visibility: hidden; height: 0 !important; min-height: 0 !important;}
 footer {visibility: hidden;}
 
-/* Sidebar expand button when collapsed */
+/* Sidebar expand/collapse toggle — always visible and clickable */
 [data-testid="collapsedControl"] {
-    display: flex !important;
     visibility: visible !important;
-    color: #66c0f4 !important;
+    display: flex !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    z-index: 999999 !important;
     background: #171a21 !important;
-    border: none !important;
+    color: #66c0f4 !important;
+    border: 1px solid #2a3f5f !important;
+    border-radius: 4px !important;
 }
 
 /* Sidebar */
@@ -593,6 +593,45 @@ cm = get_conversation_manager()
 
 
 # ---------------------------------------------------------------------------
+# Floating sidebar toggle button (works even when sidebar is fully hidden)
+st.markdown("""
+<div id="sidebar-toggle-btn"
+     onclick="
+        var btn = window.parent.document.querySelector('[data-testid=collapsedControl]');
+        if (btn) { btn.click(); }
+        var el = document.getElementById('sidebar-toggle-btn');
+        el.style.display = 'none';
+        setTimeout(function(){ el.style.display = 'flex'; }, 800);
+     "
+     title="Toggle sidebar">
+    ☰
+</div>
+<style>
+#sidebar-toggle-btn {
+    position: fixed;
+    top: 14px;
+    left: 14px;
+    z-index: 9999999;
+    background: #1b2838;
+    color: #66c0f4;
+    border: 1px solid #4a7fa5;
+    border-radius: 6px;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.5);
+}
+#sidebar-toggle-btn:hover {
+    background: #2a475e;
+    border-color: #66c0f4;
+}
+</style>
+""", unsafe_allow_html=True)
+
 # Sidebar — Quick Demo Scenarios
 # ---------------------------------------------------------------------------
 with st.sidebar:
@@ -828,8 +867,9 @@ for msg in st.session_state.messages:
             )
         else:
             # Intent tag
-            if intent and intent not in ("", "error"):
-                st.markdown(f'<span class="intent-tag">{intent}</span>', unsafe_allow_html=True)
+            display_intent = "policy_qa" if intent == "out_of_scope" else intent
+            if display_intent and display_intent not in ("", "error"):
+                st.markdown(f'<span class="intent-tag">{display_intent}</span>', unsafe_allow_html=True)
             st.markdown(f'<div class="bot-bubble">{content}</div>', unsafe_allow_html=True)
 
         # --- Structured data panels ---
