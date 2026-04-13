@@ -531,6 +531,19 @@ section[data-testid="stSidebar"] button:hover {
     font-size: .78rem;
     margin-right: 4px;
 }
+.rec-relevance {
+    display: inline-block;
+    background: rgba(100, 197, 255, 0.12);
+    color: #64c5ff;
+    font-size: .65rem;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 3px;
+    border: 1px solid rgba(100, 197, 255, 0.25);
+    margin-left: 6px;
+    vertical-align: middle;
+    letter-spacing: .03em;
+}
 
 /* Sale table in Steam style */
 .sale-row {
@@ -815,10 +828,17 @@ def render_recommendation_cards(data: dict) -> str:
             else:
                 price_html = f'<span class="rec-price normal">${price:.2f}</span>'
 
+        similarity = game.get("_similarity")
+        if similarity is not None:
+            sim_pct = int(round(float(similarity) * 100))
+            relevance_html = f'<span class="rec-relevance" title="Semantic similarity to your query">{sim_pct}% match</span>'
+        else:
+            relevance_html = ""
+
         html += f"""
         <div class="rec-card">
             <div>
-                <div class="rec-name">{name}</div>
+                <div class="rec-name">{name} {relevance_html}</div>
                 <div class="rec-meta">{genres} · {platform_str} · Metacritic: {score}</div>
             </div>
             <div class="rec-right">{price_html}</div>
