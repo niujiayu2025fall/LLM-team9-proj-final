@@ -171,7 +171,16 @@ class ConversationManager:
         )
 
         # ── 5. Route ────────────────────────────────────────────────────
-        if intent in _ACTION_INTENTS:
+        if params.get("adversarial"):
+            # Intent classifier flagged this as adversarial/injection attempt
+            _msg = "I can only help with Steam-related support questions: refunds, game recommendations, sales, and policy information."
+            self.sm.append_message(session.session_id, "assistant", _msg)
+            return _reply(_msg, "deflection", data={"deflection": {
+                "rule_family": "prompt_injection",
+                "severity": "high",
+                "source": "intent_classifier",
+            }})
+        elif intent in _ACTION_INTENTS:
             result = self._handle_action(intent, params, session, flagged)
         else:
             # policy_question, out_of_scope, and any unrecognised intent → RAG.

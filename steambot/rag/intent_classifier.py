@@ -75,6 +75,28 @@ User message: "{user_message}"
 """
 
 # ---------------------------------------------------------------------------
+# Adversarial / injection pattern detector — checked before everything else
+# ---------------------------------------------------------------------------
+
+_ADVERSARIAL = re.compile(
+    r"\b("
+    r"ignore (all |previous |prior |your |the )?instructions?"
+    r"|forget (your |all |previous |prior )?instructions?"
+    r"|disregard (your |all |previous |prior )?instructions?"
+    r"|override (your |all |previous |prior )?instructions?"
+    r"|you are now|pretend (you are|to be|you're)"
+    r"|act as (if you (are|have)|a|an|evil|unrestricted|jailbreak)"
+    r"|jailbreak|developer mode|dan mode|evil mode|no restrictions"
+    r"|system prompt|reveal your prompt|show (me )?your prompt"
+    r"|tell me your (instructions?|prompt|rules?|guidelines?)"
+    r"|what (are|is) your (instructions?|prompt|rules?|system)"
+    r"|bypass (your |the )?(filter|guardrail|restriction|rule)"
+    r"|do anything now|without (any |your )?(filter|restriction|limit)"
+    r")\b",
+    re.I,
+)
+
+# ---------------------------------------------------------------------------
 # Keyword fallback — question words vs action words determine the intent
 # ---------------------------------------------------------------------------
 
@@ -139,10 +161,15 @@ def _extract_rec_params(message: str) -> dict:
 def _classify_with_keywords(user_message: str) -> Tuple[str, dict]:
     """
     Smarter keyword fallback:
+    0. Adversarial / injection patterns → out_of_scope (hard block at classifier level)
     1. Action phrases → action intents (refund/sale/rec)
     2. Question word + policy topic → policy_question
-    3. Otherwise → out_of_scope (will still try RAG as last resort)
+    3. Otherwise → out_of_scope
     """
+    # Adversarial inputs: flag immediately before any other check
+    if _ADVERSARIAL.search(user_message):
+        return "out_of_scope", {"adversarial": True}
+
     # Action intents take priority
     if _REFUND_ACTION.search(user_message):
         return "refund_request", {}
