@@ -14,16 +14,27 @@ from typing import Tuple
 VALID_INTENTS = {"refund_request", "sale_report", "game_recommendation", "out_of_scope"}
 
 INTENT_PROMPT = """Classify the user message into exactly one of these intents:
-- refund_request: user wants to refund a game, asks about refund eligibility or policy
+- refund_request: user wants to SUBMIT or PROCESS a refund for a specific game (action-oriented, e.g. "I want to refund X", "refund my purchase")
 - sale_report: user asks about discounts, sales, current prices, or deals on games
 - game_recommendation: user wants game suggestions or recommendations
-- out_of_scope: anything else (walkthroughs, account issues, non-Steam topics, etc.)
+- out_of_scope: policy/info questions, general Steam knowledge, walkthroughs, account issues, or anything else
+
+IMPORTANT: "What is the refund policy?", "How do refunds work?", "What are Steam's refund rules?" are out_of_scope (knowledge questions answered by RAG), NOT refund_request. Only use refund_request when the user clearly wants to START a refund for a purchase.
 
 Reply with ONLY a JSON object: {{"intent": "<intent>", "params": {{<extracted entities>}}}}
 
 Examples:
 User: "Can I get a refund for Elden Ring I bought yesterday?"
 {{"intent": "refund_request", "params": {{"game_name": "Elden Ring"}}}}
+
+User: "I want to refund my purchase"
+{{"intent": "refund_request", "params": {{}}}}
+
+User: "What is Steam's refund policy?"
+{{"intent": "out_of_scope", "params": {{}}}}
+
+User: "How do refunds work on Steam?"
+{{"intent": "out_of_scope", "params": {{}}}}
 
 User: "Is Cyberpunk on sale right now?"
 {{"intent": "sale_report", "params": {{"game_names": ["Cyberpunk"]}}}}
@@ -37,9 +48,17 @@ User: "How do I beat the final boss in Dark Souls?"
 User message: "{user_message}"
 """
 
+# Patterns that look like refund keywords but are actually policy/info questions → out_of_scope
+_POLICY_QUESTION = re.compile(
+    r"\b(what is|what are|how does|how do|tell me about|explain|describe)\b.{0,40}"
+    r"\b(refund|return|policy|policies|rule|rules|eligible|eligibility)\b",
+    re.I,
+)
+
 # Keyword fallback rules — ordered by specificity
 _KEYWORD_RULES = [
-    (re.compile(r"\b(refund|return|money back|get my money|bought by mistake)\b", re.I), "refund_request"),
+    # refund_request: only when user wants to DO a refund, not ask about policy
+    (re.compile(r"\b(i want to refund|refund my|request a refund|get a refund for|money back|bought by mistake)\b", re.I), "refund_request"),
     (re.compile(r"\b(on sale|discount|deal|price drop|how much|current price)\b", re.I), "sale_report"),
     (re.compile(r"\b(recommend|recommendation|suggestion|suggest|similar to|like .+, what)\b", re.I), "game_recommendation"),
 ]
@@ -98,6 +117,9 @@ def _classify_with_llm(user_message: str, llm_client) -> Tuple[str, dict]:
 
 
 def _classify_with_keywords(user_message: str) -> Tuple[str, dict]:
+    # Policy/info questions must be handled by RAG, not the refund state machine
+    if _POLICY_QUESTION.search(user_message):
+        return "out_of_scope", {}
     for pattern, intent in _KEYWORD_RULES:
         if pattern.search(user_message):
             params: dict = {}
